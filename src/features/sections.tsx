@@ -29,6 +29,7 @@ import type { Photo } from '@/content/photos'
 import { photos } from '@/content/photos'
 import { products } from '@/content/products'
 import { site } from '@/content/site'
+import { lecturaEditorial } from '@/content/lecturaEditorial'
 import { somatica } from '@/content/somatica'
 import { testimonials, type Testimonial } from '@/content/testimonials'
 import { offerings } from '@/content/workshops'
@@ -439,7 +440,10 @@ export function WorkWithMeSections() {
         kind={editorial.kind}
         title={editorial.title}
         text={editorial.description}
-        ctas={[{ label: cta, href: '/contacto?asunto=editorial' }]}
+        ctas={[
+          { label: 'Del manuscrito al libro', href: '/trabaja-conmigo/lectura-editorial' },
+          { label: cta, href: '/contacto?asunto=editorial' },
+        ]}
       />
       <Feature
         tone="verde"
@@ -751,6 +755,182 @@ export function SomaticaSections() {
             </Text>
             <SmartButton href={t.bookingHref} color="verde" size="md">
               {t.closing.cta}
+            </SmartButton>
+          </Stack>
+        </Reveal>
+      </Band>
+    </>
+  )
+}
+
+/* --------------------------- Lectura editorial --------------------------- */
+
+/** Landing del acompañamiento editorial 1:1 "Del manuscrito al libro". */
+export function LecturaEditorialSections() {
+  const t = lecturaEditorial
+  return (
+    <>
+      <Split tone="azul" photo={photos.workWithMe.editorial} labelledBy="lectura-title" priority>
+        <div className="stagger">
+          <Text size="sm" fw={700} className={classes.kind}>
+            {t.eyebrow}
+          </Text>
+          <Title id="lectura-title" order={1} mt="md">
+            {t.title}
+          </Title>
+          <Text size="lg" mt="md">
+            {t.lead}
+          </Text>
+          <Group gap={8} mt="lg">
+            {t.facts.map((f) => (
+              <span key={f} className={classes.role}>
+                {f}
+              </span>
+            ))}
+            <span className={classes.price}>{t.price}</span>
+          </Group>
+          <Group mt="xl" justify="center" w="100%">
+            <SmartButton href={t.bookingHref} color="mostaza" size="md">
+              {t.cta}
+            </SmartButton>
+          </Group>
+        </div>
+      </Split>
+
+      <Band tone="blanco" labelledBy="foryou-title">
+        <Reveal effect="up">
+          <Title id="foryou-title" order={2} c="verde.6" ta="center" mb={40}>
+            {t.forYou.title}
+          </Title>
+        </Reveal>
+        <SimpleGrid cols={{ base: 1, md: 3 }} spacing={24}>
+          {t.forYou.items.map((item, i) => (
+            <Reveal key={item} effect="up" delay={i * 120}>
+              <Box
+                p="xl"
+                h="100%"
+                className={classes.card}
+                data-tone={(['rosa', 'mostaza', 'verde'] as const)[i % 3]}
+              >
+                <Text size="lg">{item}</Text>
+              </Box>
+            </Reveal>
+          ))}
+        </SimpleGrid>
+      </Band>
+
+      <Band tone="blanco" labelledBy="lectura-steps-title">
+        <Reveal effect="up">
+          <Title id="lectura-steps-title" order={2} c="verde.6" ta="center" mb={40}>
+            Cómo funciona
+          </Title>
+        </Reveal>
+        <SimpleGrid cols={{ base: 1, md: 3 }} spacing={24}>
+          {t.steps.map((step, i) => (
+            <Reveal key={step.title} effect="up" delay={i * 120}>
+              <Stack
+                gap="sm"
+                p="xl"
+                h="100%"
+                className={classes.card}
+                data-tone={(['azul', 'rosa', 'lila'] as const)[i % 3]}
+              >
+                <Text className={classes.stepNumber}>0{i + 1}</Text>
+                <Title order={3}>{step.title}</Title>
+                <Text>{step.text}</Text>
+              </Stack>
+            </Reveal>
+          ))}
+        </SimpleGrid>
+      </Band>
+
+      <Split
+        tone="mostaza"
+        photo={photos.writing.book}
+        photoFit="contain"
+        photoFirst
+        labelledBy="lectura-includes-title"
+      >
+        <Title id="lectura-includes-title" order={2}>
+          Qué recibes
+        </Title>
+        <List spacing="xs" c="inherit">
+          {t.includes.map((item) => (
+            <List.Item key={item}>{item}</List.Item>
+          ))}
+        </List>
+        <Text size="sm" fs="italic">
+          {t.notThis}
+        </Text>
+      </Split>
+
+      <Band tone="blanco" id="reservar" labelledBy="prices-title">
+        <Reveal effect="up">
+          <Title id="prices-title" order={2} c="verde.6" ta="center" mb={40}>
+            Inversión
+          </Title>
+        </Reveal>
+        <SimpleGrid cols={{ base: 1, sm: 2 }} spacing={24} maw={820} mx="auto">
+          {t.prices.map((p, i) => (
+            <Reveal key={p.kind} effect="up" delay={i * 120}>
+              <Stack
+                gap="xs"
+                p="xl"
+                h="100%"
+                className={classes.card}
+                data-tone={(['azul', 'rosa'] as const)[i % 2]}
+              >
+                <Text size="sm" fw={700} className={classes.kind}>
+                  {p.kind}
+                </Text>
+                <Title order={3} fz="2.6rem">
+                  {p.amount}
+                </Title>
+                <Text>{p.text}</Text>
+              </Stack>
+            </Reveal>
+          ))}
+        </SimpleGrid>
+        <List spacing="xs" mt="xl" maw={820} mx="auto">
+          {t.conditions.map((c) => (
+            <List.Item key={c}>{c}</List.Item>
+          ))}
+        </List>
+        <Group mt="xl" justify="center">
+          <SmartButton href={t.bookingHref} color="verde" size="md">
+            {t.cta}
+          </SmartButton>
+        </Group>
+      </Band>
+
+      <Split tone="verde" photo={photos.aboutMore} labelledBy="lectura-guide-title">
+        <Text size="sm" fw={700} className={classes.kind}>
+          Quién te acompaña
+        </Text>
+        <Title id="lectura-guide-title" order={2}>
+          {t.guide.title}
+        </Title>
+        {t.guide.paragraphs.map((p) => (
+          <Text key={p}>{p}</Text>
+        ))}
+      </Split>
+
+      <FaqSection items={t.faq} title="Preguntas frecuentes" />
+
+      <Band tone="mostaza" labelledBy="lectura-closing-title" size="sm">
+        <Reveal effect="up">
+          <Stack align="center" ta="center" gap="md">
+            <Text size="sm" fw={700} className={classes.kind}>
+              {t.eyebrow}
+            </Text>
+            <Title id="lectura-closing-title" order={2} c="verde.9">
+              {t.closing.title}
+            </Title>
+            <Text size="lg" maw={560}>
+              {t.closing.text}
+            </Text>
+            <SmartButton href={t.bookingHref} color="verde" size="md">
+              {t.cta}
             </SmartButton>
           </Stack>
         </Reveal>

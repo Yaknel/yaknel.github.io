@@ -33,6 +33,10 @@ export const routes: RouteObject[] = [
       { path: 'taller', lazy: page(() => import('@/pages/WorkshopPage')) },
       { path: 'taller/escritura-somatica', lazy: page(() => import('@/pages/SomaticaPage')) },
       { path: 'trabaja-conmigo', lazy: page(() => import('@/pages/WorkWithMePage')) },
+      {
+        path: 'trabaja-conmigo/lectura-editorial',
+        lazy: page(() => import('@/pages/LecturaEditorialPage')),
+      },
       { path: 'sobre-mi', lazy: page(() => import('@/pages/AboutPage')) },
       { path: 'contacto', lazy: page(() => import('@/pages/ContactPage')) },
       { path: 'newsletter', lazy: page(() => import('@/pages/SubscribePage')) },
