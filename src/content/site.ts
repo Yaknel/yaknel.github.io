@@ -197,16 +197,10 @@ export const site = {
     philosophy:
       'Mi práctica artística se relaciona con el activismo de la vida cotidiana, buscando fomentar la creatividad y la autenticidad a través de experiencias tanto individuales como colectivas.',
     experience: [
-      'Mi libro Bruma es una forma autorreflexiva e híbrida de autoficción donde la poesía se encuentra con la fantasía. Mi publicación más reciente, I don’t want to quote anyone but myself, apareció en la revista Futuress (Basilea, Suiza).',
-      'Colaboré con Becoming Studio en prácticas de construcción poética de mundos, y en Control Wars Laboratorio, junto con Alter-Realities, en la Porto Design Biennale ’21.',
-      'Dirijo talleres semanales de escritura creativa en español en colaboración con The Poetry Project Berlin.',
-    ],
-    credentialsTitle: 'Formación',
-    credentials: [
-      'Diplomado en Escritura Creativa — FLACSO, República Dominicana (2022)',
-      'Fellowship Coding Resistance — The Futuress (2021)',
-      'The Way of Writing — Natalie Goldberg (2019–20)',
-      'Grado en Arte y Fotografía — Universitat Abat Oliba, Barcelona (2010)',
+      'Facilito talleres de escritura creativa y somática en español, online y en Berlín.',
+      'Acompaño proyectos editoriales y poéticos, desde la primera idea hasta la página terminada.',
+      'Colaboro en proyectos artísticos y culturales, con textos y construcción poética de mundos.',
+      'He publicado el libro Bruma y ensayos en revistas internacionales.',
     ],
     cta: 'Más sobre mí',
   },

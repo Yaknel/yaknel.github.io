@@ -488,7 +488,7 @@ export function AboutSections() {
       </Split>
       <Split tone="azul" photo={photos.aboutMore} labelledBy="about-experience">
         <Title id="about-experience" order={2}>
-          Experiencia
+          Lo que hago
         </Title>
         <Group gap={8}>
           {a.roles.map((r) => (
@@ -497,21 +497,11 @@ export function AboutSections() {
             </span>
           ))}
         </Group>
-        <Stack gap="sm">
+        <List spacing="xs" c="inherit">
           {a.experience.map((p) => (
-            <Text key={p}>{p}</Text>
+            <List.Item key={p}>{p}</List.Item>
           ))}
-        </Stack>
-        <div>
-          <Title order={3} mb="xs">
-            {a.credentialsTitle}
-          </Title>
-          <List spacing={4} c="inherit" size="sm">
-            {a.credentials.map((c) => (
-              <List.Item key={c}>{c}</List.Item>
-            ))}
-          </List>
-        </div>
+        </List>
         <Group justify="center" w="100%">
           <Button component={Link} to="/trabaja-conmigo" color="mostaza">
             {site.workWithMe.title}
