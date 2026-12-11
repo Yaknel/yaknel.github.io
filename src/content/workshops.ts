@@ -26,7 +26,7 @@ export const offerings: Offering[] = [
       'Un encuentro al mes, cada vez con un tema diferente, para escribir desde la cuerpa: atención, respiración, memoria y palabra. 65 € por taller.',
     format: 'Online · Zoom · último domingo del mes · 65 €',
     dates: ['2027-01-31'],
-    cta: { label: 'Ver el taller', href: '/taller' },
+    cta: { label: 'Reservar mi lugar', href: '/contacto?asunto=taller-mensual' },
   },
   {
     id: 'poetry-project',

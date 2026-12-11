@@ -30,10 +30,12 @@ import { products } from '@/content/products'
 import { site } from '@/content/site'
 import { lecturaEditorial } from '@/content/lecturaEditorial'
 import { somatica } from '@/content/somatica'
+import { offerings } from '@/content/workshops'
 import { testimonials, type Testimonial } from '@/content/testimonials'
 import { ContactForm } from '@/features/contact/ContactForm'
 import { SubscribeEmbed } from '@/features/newsletter/SubscribeEmbed'
 import { ProductList } from '@/features/shop/ProductList'
+import { OfferingList } from '@/features/workshops/OfferingList'
 import classes from './sections.module.css'
 
 type PanelTone = Exclude<BandTone, 'blanco'>
@@ -725,6 +727,13 @@ export function SomaticaSections() {
             </SmartButton>
           </Stack>
         </Reveal>
+      </Band>
+
+      <Band tone="blanco" id="next" labelledBy="next-title">
+        <Reveal effect="up">
+          <SectionTitle id="next-title" title="Próximos talleres" />
+        </Reveal>
+        <OfferingList items={offerings.filter((o) => o.kind === 'taller')} buttonColor="verde" />
       </Band>
     </>
   )
