@@ -57,7 +57,7 @@ export const photos = {
     hero: img('pitaya_yoga2019_73.jpg', 'Práctica somática entre plantas y piedras'),
     guide: img('img_20210806_102800-centrada.jpg', 'Polaroid de Yaknel en el invernadero'),
   },
-  about: img('img_20210806_102800.jpg', 'Polaroid de Yaknel en el invernadero'),
+  about: img('img_20210806_102800-centrada.jpg', 'Polaroid de Yaknel en el invernadero'),
   aboutStrip: img('about-strip.jpg', 'Yaknel en el invernadero', '50% 40%'),
   aboutArch: img('about-strip.jpg', 'Yaknel en el invernadero', '50% 30%'),
   workWithMeHome: img('sara.jpg', 'Pintura colorida de una colaboración creativa con Sara'),
