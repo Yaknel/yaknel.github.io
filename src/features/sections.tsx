@@ -19,7 +19,6 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Band } from '@/components/ui/Band'
 import { bandAccent, darkTones, type BandTone } from '@/components/ui/bandTones'
-import { Gallery } from '@/components/ui/Gallery'
 import { PhotoFrame } from '@/components/ui/PhotoFrame'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionTitle } from '@/components/ui/SectionTitle'
@@ -32,11 +31,9 @@ import { site } from '@/content/site'
 import { lecturaEditorial } from '@/content/lecturaEditorial'
 import { somatica } from '@/content/somatica'
 import { testimonials, type Testimonial } from '@/content/testimonials'
-import { offerings } from '@/content/workshops'
 import { ContactForm } from '@/features/contact/ContactForm'
 import { SubscribeEmbed } from '@/features/newsletter/SubscribeEmbed'
 import { ProductList } from '@/features/shop/ProductList'
-import { OfferingList } from '@/features/workshops/OfferingList'
 import classes from './sections.module.css'
 
 type PanelTone = Exclude<BandTone, 'blanco'>
@@ -171,7 +168,7 @@ export function HeroSection() {
           </Button>
           <Button
             component={Link}
-            to="/taller/escritura-somatica"
+            to="/taller"
             color="white"
             variant="outline"
             size="md"
@@ -206,7 +203,7 @@ export function HomeOverview() {
         kind="Taller"
         title={site.workshop.title}
         text={site.workshop.lead}
-        ctas={[{ label: site.workshop.cta, href: '/taller/escritura-somatica' }]}
+        ctas={[{ label: site.workshop.cta, href: '/taller' }]}
       />
       <Feature
         tone="azul"
@@ -335,36 +332,6 @@ export function WritingSections() {
           })}
         </SimpleGrid>
       </Band>
-    </>
-  )
-}
-
-/* -------------------------------- Workshop -------------------------------- */
-
-export function WorkshopSections() {
-  const items = offerings.filter((o) => o.kind === 'taller')
-  return (
-    <>
-      <Feature
-        tone="verde"
-        photo={photos.workshop}
-        id="workshop-title"
-        order={1}
-        kind="Taller"
-        title={site.workshop.title}
-        text={site.workshop.lead}
-        ctas={[{ label: site.workshop.cta, href: '/taller/escritura-somatica' }]}
-        priority
-      />
-      <Band tone="blanco" id="next" labelledBy="next-title">
-        <Reveal effect="up">
-          <SectionTitle id="next-title" title="Próximos talleres" />
-        </Reveal>
-        <OfferingList items={items} buttonColor="verde" />
-      </Band>
-      <Gallery photos={photos.gallery} label="Fotos de los talleres" />
-      <TestimonialsSection items={testimonials.workshop} tone="lila" />
-      <FaqSection />
     </>
   )
 }

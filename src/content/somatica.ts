@@ -1,5 +1,5 @@
 /**
- * Página del taller mensual de escritura somática (/taller/escritura-somatica).
+ * Página del taller mensual de escritura somática (/taller).
  * Textos de tu landing "Escritura Somática · Landing del taller mensual".
  */
 export const somatica = {

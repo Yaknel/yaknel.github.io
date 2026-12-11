@@ -13,6 +13,7 @@ const oldPaths: Record<string, string> = {
   suscribete: '/newsletter',
   writing: '/escritura',
   workshop: '/taller',
+  'taller/escritura-somatica': '/taller',
   'work-with-me': '/trabaja-conmigo',
   speaking: '/',
   charlas: '/',
@@ -30,8 +31,7 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, lazy: page(() => import('@/pages/HomePage')) },
       { path: 'escritura', lazy: page(() => import('@/pages/WritingPage')) },
-      { path: 'taller', lazy: page(() => import('@/pages/WorkshopPage')) },
-      { path: 'taller/escritura-somatica', lazy: page(() => import('@/pages/SomaticaPage')) },
+      { path: 'taller', lazy: page(() => import('@/pages/SomaticaPage')) },
       { path: 'trabaja-conmigo', lazy: page(() => import('@/pages/WorkWithMePage')) },
       {
         path: 'trabaja-conmigo/lectura-editorial',
