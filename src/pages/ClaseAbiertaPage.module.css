@@ -1,6 +1,6 @@
 .hero {
   padding-block: 3rem 3.5rem;
-  background: white;
+  background: #c8b439;
 }
 
 .heroPhoto {
@@ -9,10 +9,48 @@
 }
 
 .divider {
-  width: 64px;
+  align-self: center;
+  width: 48px;
   height: 2px;
+  margin-block: 0.25rem;
   background: white;
   opacity: 0.8;
+}
+
+/* Qué vamos a hacer: foto pequeña a la izquierda, bloque de color a la derecha */
+.duo {
+  display: grid;
+  gap: 1.25rem;
+  padding-bottom: 0.75rem;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    grid-template-columns: 4fr 7fr;
+    align-items: stretch;
+  }
+}
+
+.duoPhoto {
+  max-width: 520px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.duoPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2.5rem 1.75rem;
+  background: #ae787c;
+  color: white;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    padding: 2.5rem clamp(2rem, 4vw, 4rem);
+  }
+
+  & h2 {
+    color: white;
+  }
 }
 
 .title {

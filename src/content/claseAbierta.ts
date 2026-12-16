@@ -29,8 +29,10 @@ export const claseAbierta = {
   lead: 'Herramientas para acceder a las historias desde la intuición.',
   when: 'Viernes 15 de enero de 2027',
   details: 'En vivo por YouTube · 60 minutos · Gratis · Grabación en diferido',
-  times:
-    '19:00 Berlín · 12:00 México · 13:00 Bogotá y Lima · 14:00 Caracas, San Juan y Santo Domingo · 15:00 Buenos Aires y Santiago',
+  times: [
+    '19:00 Berlín · 12:00 México · 13:00 Bogotá y Lima',
+    '14:00 Caracas, San Juan y Santo Domingo · 15:00 Buenos Aires y Santiago',
+  ],
 
   form: {
     button: 'Reserva tu lugar',

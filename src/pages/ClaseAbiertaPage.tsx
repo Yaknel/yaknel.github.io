@@ -28,10 +28,10 @@ export default function ClaseAbiertaPage() {
           <Box component="section" aria-labelledby="clase-title" className={classes.hero}>
             <Container size="md">
               <Stack align="center" ta="center" gap="md" className="stagger">
-                <Text size="sm" fw={700} className={sections.kind} c="verde.6">
+                <Text size="sm" fw={700} className={sections.kind} c="white">
                   {c.kicker}
                 </Text>
-                <Title id="clase-title" order={1} c="verde.6" className={classes.title}>
+                <Title id="clase-title" order={1} c="white" className={classes.title}>
                   {c.title}
                 </Title>
               </Stack>
@@ -49,9 +49,13 @@ export default function ClaseAbiertaPage() {
                 {c.when}
               </Title>
               <Text size="lg">{c.details}</Text>
-              <Text size="sm" maw={620}>
-                {c.times}
-              </Text>
+              <Box>
+                {c.times.map((line) => (
+                  <Text key={line} size="sm">
+                    {line}
+                  </Text>
+                ))}
+              </Box>
               <Box mt="lg" w="100%" className={classes.formWrap}>
                 <KitForm id="form-arriba" buttonColor="mostaza" layout="row" />
               </Box>
@@ -81,20 +85,27 @@ export default function ClaseAbiertaPage() {
           </Band>
 
           <div className={classes.splits}>
-            {/* Qué vamos a hacer + qué necesitas, en un solo bloque junto a la foto */}
-            <Split tone="rosa" photo={c.photos.needs} photoFirst labelledBy="haremos-title">
-              <Title id="haremos-title" order={2}>
-                {c.whatWeDo.title}
-              </Title>
-              {c.whatWeDo.items.map((item) => (
-                <Text key={item} size="lg">
-                  {item}
-                </Text>
-              ))}
-              <div className={classes.divider} />
-              <Title order={2}>{c.needs.title}</Title>
-              <Text size="lg">{c.needs.text}</Text>
-            </Split>
+            {/* Qué vamos a hacer + qué necesitas: foto compacta junto al bloque */}
+            <Box component="section" aria-labelledby="haremos-title">
+              <Container size="xl" className={classes.duo}>
+                <Box className={classes.duoPhoto}>
+                  <PhotoFrame photo={c.photos.needs} ratio={1} />
+                </Box>
+                <div className={classes.duoPanel} data-tone="rosa">
+                  <Title id="haremos-title" order={2}>
+                    {c.whatWeDo.title}
+                  </Title>
+                  {c.whatWeDo.items.map((item) => (
+                    <Text key={item} size="lg">
+                      {item}
+                    </Text>
+                  ))}
+                  <div className={classes.divider} />
+                  <Title order={2}>{c.needs.title}</Title>
+                  <Text size="lg">{c.needs.text}</Text>
+                </div>
+              </Container>
+            </Box>
 
             {/* El regalo: texto a la izquierda, imagen a la derecha */}
             <Split tone="lila" photo={c.photos.gift} photoFit="contain" labelledBy="regalo-title">

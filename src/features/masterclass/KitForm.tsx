@@ -97,9 +97,6 @@ export function KitForm({ id, buttonColor = 'mostaza', layout = 'stack' }: KitFo
             {form.error}
           </Text>
         )}
-        <Text size="sm" ta={layout === 'row' ? 'center' : undefined}>
-          {form.note}
-        </Text>
       </Stack>
     </form>
   )
