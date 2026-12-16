@@ -1,3 +1,10 @@
+/* Solo colores de la paleta: azul #59758B, verde #578874, rosa #AE787C,
+   mostaza #C8B439, lila #AC92AC, tinta #2D3B46 y blanco. Todo en Micky. */
+.page {
+  font-family: var(--mantine-font-family-headings);
+  color: #2d3b46;
+}
+
 .top {
   display: flex;
   justify-content: center;
@@ -7,90 +14,101 @@
 .brand {
   font-family: var(--mantine-font-family-headings);
   font-size: 1.35rem;
-  color: var(--mantine-color-tinta-6);
+  color: #2d3b46;
 }
 
 .section {
   padding-block: 3.5rem;
-  color: var(--mantine-color-tinta-6);
+  color: #2d3b46;
 
   @media (min-width: $mantine-breakpoint-md) {
     padding-block: 4.5rem;
-  }
-
-  &[data-tone='blanco'] {
-    background: white;
-  }
-  &[data-tone='verde'] {
-    background: var(--mantine-color-verde-6);
-    color: white;
-  }
-  &[data-tone='mostaza'] {
-    background: var(--mantine-color-mostaza-6);
-  }
-  &[data-tone='azul'] {
-    background: var(--mantine-color-azul-6);
-    color: white;
-  }
-  &[data-tone='lila'] {
-    background: var(--mantine-color-lila-6);
-  }
-  &[data-tone='rosa'] {
-    background: var(--mantine-color-rosa-6);
-    color: white;
   }
 
   & h2 {
     color: inherit;
     text-align: center;
   }
+
+  &[data-tone='blanco'] {
+    background: white;
+  }
+  &[data-tone='blanco'] h2 {
+    color: #578874;
+  }
+  &[data-tone='azul'] {
+    background: #59758b;
+    color: white;
+  }
+  &[data-tone='mostaza'] {
+    background: #c8b439;
+  }
+  &[data-tone='tinta'] {
+    background: #2d3b46;
+    color: white;
+  }
+  &[data-tone='rosa'] {
+    background: #ae787c;
+    color: white;
+  }
 }
 
 .kicker {
-  font-weight: 700;
-  font-size: 0.9rem;
+  font-family: var(--mantine-font-family-headings);
+  font-size: 0.95rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--mantine-color-rosa-7);
+  color: #59758b;
   text-align: center;
 }
 
 .title {
   font-size: clamp(2.6rem, 8vw, 4.2rem);
   text-align: center;
-  color: var(--mantine-color-tinta-6);
+  color: #2d3b46;
 }
 
-.center {
+.lead {
+  font-family: var(--mantine-font-family-headings);
+  font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.when {
+  font-family: var(--mantine-font-family-headings);
+  font-size: 1.2rem;
   text-align: center;
 }
 
 .times {
-  width: 100%;
-  max-width: 440px;
-  margin: 0;
+  font-family: var(--mantine-font-family-headings);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+  max-width: 520px;
 }
 
-.timeRow {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.45rem 0;
-  border-bottom: 1px solid var(--mantine-color-lila-3);
+.body {
+  font-family: var(--mantine-font-family-headings);
+  font-size: 1.15rem;
+  line-height: 1.55;
+  text-align: center;
+}
 
-  & dt {
-    margin: 0;
-  }
-  & dd {
-    margin: 0;
-    font-weight: 700;
-    white-space: nowrap;
-  }
+.small {
+  font-family: var(--mantine-font-family-headings);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: center;
 }
 
 .list {
   color: inherit;
   max-width: 560px;
+  font-family: var(--mantine-font-family-headings);
+  font-size: 1.15rem;
+  line-height: 1.5;
 }
 
 .steps {
@@ -106,7 +124,7 @@
     counter-increment: paso;
     position: relative;
     padding-left: 3rem;
-    font-size: var(--mantine-font-size-lg);
+    font-size: 1.15rem;
     line-height: 1.5;
   }
 
@@ -114,17 +132,70 @@
     content: counter(paso);
     position: absolute;
     left: 0;
-    top: -0.15rem;
+    top: -0.2rem;
     font-family: var(--mantine-font-family-headings);
     font-size: 2rem;
     line-height: 1;
-    color: var(--mantine-color-lila-6);
+    color: #ae787c;
   }
 }
 
+/* Regalo: texto a la izquierda, imagen a la derecha (en móvil, uno debajo del otro) */
+.gift {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  width: 100%;
+  margin-top: 1rem;
+  padding-top: 2rem;
+  border-top: 2px solid #ac92ac;
+
+  @media (min-width: $mantine-breakpoint-sm) {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.giftText {
+  & > * {
+    text-align: left;
+  }
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    & > * {
+      text-align: center;
+    }
+  }
+}
+
+.giftTitle {
+  color: #578874;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+.giftImage {
+  max-width: 340px;
+  width: 100%;
+  justify-self: center;
+}
+
 .footer {
-  padding: 1.5rem;
-  text-align: center;
-  background: var(--mantine-color-tinta-6);
-  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem 1rem;
+  background: white;
+  color: #2d3b46;
+}
+
+.footerTitle {
+  font-family: var(--mantine-font-family-headings);
+  font-size: 1.3rem;
+}
+
+.home {
+  font-family: var(--mantine-font-family-headings);
+  font-size: 0.9rem;
+  color: #2d3b46;
 }

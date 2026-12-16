@@ -1,4 +1,5 @@
-import { Anchor, Box, Button, Container, List, Stack, Text, Title } from '@mantine/core'
+import { ActionIcon, Anchor, Box, Container, Group, List, Stack, Text, Title } from '@mantine/core'
+import { IconBrandInstagram, IconNews } from '@tabler/icons-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { PhotoFrame } from '@/components/ui/PhotoFrame'
@@ -7,12 +8,22 @@ import { site } from '@/content/site'
 import { KitForm } from '@/features/masterclass/KitForm'
 import classes from './ClaseAbiertaPage.module.css'
 
-type Tone = 'blanco' | 'verde' | 'mostaza' | 'azul' | 'rosa' | 'lila'
+type Tone = 'blanco' | 'azul' | 'mostaza' | 'tinta' | 'rosa'
 
-function Section({ tone, id, children }: { tone: Tone; id: string; children: ReactNode }) {
+function Section({
+  tone,
+  id,
+  size = 640,
+  children,
+}: {
+  tone: Tone
+  id: string
+  size?: number
+  children: ReactNode
+}) {
   return (
     <Box component="section" aria-labelledby={id} className={classes.section} data-tone={tone}>
-      <Container size={640}>
+      <Container size={size}>
         <Stack gap="lg" align="center">
           {children}
         </Stack>
@@ -21,11 +32,13 @@ function Section({ tone, id, children }: { tone: Tone; id: string; children: Rea
   )
 }
 
+const socialIcons = { Instagram: IconBrandInstagram, Substack: IconNews } as const
+
 /** Landing de la masterclass gratuita: una columna, sin menú, con el formulario arriba y al final. */
 export default function ClaseAbiertaPage() {
   const fullTitle = `${c.seo.title} · ${site.name}`
   return (
-    <>
+    <div className={classes.page}>
       <title>{fullTitle}</title>
       <meta name="description" content={c.seo.description} />
       <meta property="og:title" content={fullTitle} />
@@ -40,45 +53,36 @@ export default function ClaseAbiertaPage() {
       </header>
 
       <main id="contenido">
-        {/* Arriba: título, horas y formulario */}
+        {/* Arriba: título, fecha, horas y formulario */}
         <Section tone="blanco" id="titulo">
           <Text className={classes.kicker}>{c.kicker}</Text>
           <Title id="titulo" order={1} className={classes.title}>
             {c.title}
           </Title>
-          <Text className={`subtitle ${classes.center}`}>{c.lead}</Text>
+          <Text className={classes.lead}>{c.lead}</Text>
           <PhotoFrame photo={c.photos.hero} ratio={3 / 2} priority />
-          <Text fw={700} size="lg" className={classes.center}>
-            {c.when}
-          </Text>
-          <dl className={classes.times}>
-            {c.times.map((t) => (
-              <div key={t.place} className={classes.timeRow}>
-                <dt>{t.place}</dt>
-                <dd>{t.time}</dd>
-              </div>
-            ))}
-          </dl>
+          <Stack gap={6} align="center">
+            <Text className={classes.when}>{c.when}</Text>
+            <Text className={classes.times}>{c.times}</Text>
+          </Stack>
           <KitForm id="form-arriba" />
-          <Text size="sm" className={classes.center}>
-            {c.form.recording}
-          </Text>
+          <Text className={classes.small}>{c.form.recording}</Text>
         </Section>
 
-        <Section tone="verde" id="para-quien">
+        <Section tone="azul" id="para-quien">
           <Title id="para-quien" order={2}>
             {c.forWho.title}
           </Title>
-          <Text size="lg">{c.forWho.intro}</Text>
-          <List spacing="md" size="lg" className={classes.list}>
+          <Text className={classes.body}>{c.forWho.intro}</Text>
+          <List spacing="md" className={classes.list}>
             {c.forWho.items.map((item) => (
               <List.Item key={item}>{item}</List.Item>
             ))}
           </List>
         </Section>
 
-        <Section tone="blanco" id="que-haremos">
-          <Title id="que-haremos" order={2} c="verde.6">
+        <Section tone="blanco" id="que-haremos" size={820}>
+          <Title id="que-haremos" order={2}>
             {c.whatWeDo.title}
           </Title>
           <ol className={classes.steps}>
@@ -86,21 +90,19 @@ export default function ClaseAbiertaPage() {
               <li key={item}>{item}</li>
             ))}
           </ol>
-        </Section>
-
-        <Section tone="lila" id="regalo">
-          <Text className={classes.kicker} c="tinta.6">
-            {c.gift.kicker}
-          </Text>
-          <Title id="regalo" order={2}>
-            {c.gift.title}
-          </Title>
-          <Box maw={420} w="100%">
-            <PhotoFrame photo={c.photos.gift} ratio={1080 / 1350} />
-          </Box>
-          <Text size="lg" className={classes.center}>
-            {c.gift.text}
-          </Text>
+          {/* El regalo: texto a la izquierda, imagen a la derecha */}
+          <div className={classes.gift}>
+            <Stack gap="xs" className={classes.giftText}>
+              <Text className={classes.kicker}>{c.gift.kicker}</Text>
+              <Title order={3} className={classes.giftTitle}>
+                {c.gift.title}
+              </Title>
+              <Text className={classes.body}>{c.gift.text}</Text>
+            </Stack>
+            <Box className={classes.giftImage}>
+              <PhotoFrame photo={c.photos.gift} ratio={1080 / 1350} />
+            </Box>
+          </div>
         </Section>
 
         <Section tone="mostaza" id="que-necesitas">
@@ -108,69 +110,65 @@ export default function ClaseAbiertaPage() {
             {c.needs.title}
           </Title>
           <PhotoFrame photo={c.photos.needs} ratio={3 / 2} />
-          <Text size="lg" className={classes.center}>
-            {c.needs.text}
-          </Text>
+          <Text className={classes.body}>{c.needs.text}</Text>
         </Section>
 
         <Section tone="blanco" id="quien">
-          <Title id="quien" order={2} c="verde.6">
+          <Title id="quien" order={2}>
             {c.bio.title}
           </Title>
-          <Box w={240}>
-            <PhotoFrame photo={c.photos.bio} shape="arch" ratio={3 / 4} />
+          <Box w={260}>
+            <PhotoFrame photo={c.photos.bio} ratio={3 / 4} />
           </Box>
-          <Text size="lg" className={classes.center}>
-            {c.bio.text}
-          </Text>
+          <Text className={classes.body}>{c.bio.text}</Text>
         </Section>
 
         {c.testimonial && (
           <Section tone="rosa" id="testimonio">
-            <Text id="testimonio" fw={700} className={classes.kicker} c="white">
+            <Text id="testimonio" className={classes.kicker}>
               Testimonio
             </Text>
-            <Text className={`subtitle ${classes.center}`}>“{c.testimonial.quote}”</Text>
+            <Text className={classes.lead}>“{c.testimonial.quote}”</Text>
             <Text fw={700}>{c.testimonial.author}</Text>
           </Section>
         )}
 
-        <Section tone="azul" id="cierre">
+        <Section tone="tinta" id="cierre">
           <Title id="cierre" order={2}>
             {c.closing.title}
           </Title>
-          <Text size="lg" className={classes.center}>
-            {c.closing.facts}
-          </Text>
           <KitForm id="form-abajo" />
-          <Text size="sm" className={classes.center}>
-            {c.closing.note}
-          </Text>
-        </Section>
-        <Section tone="blanco" id="substack">
-          <Title id="substack" order={2} c="verde.6">
-            {c.substack.title}
-          </Title>
-          <Text size="lg" className={classes.center}>
-            {c.substack.text}
-          </Text>
-          <Button
-            component="a"
-            href={c.substack.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            color="verde"
-          >
-            {c.substack.cta}
-          </Button>
+          <Text className={classes.small}>{c.closing.note}</Text>
         </Section>
       </main>
 
       <footer className={classes.footer}>
-        <Anchor component={Link} to="/" c="inherit">
+        <Text className={classes.footerTitle}>{c.socials.title}</Text>
+        <Group gap="sm" justify="center">
+          {c.socials.links.map((s) => {
+            const Icon = socialIcons[s.label as keyof typeof socialIcons]
+            return (
+              <ActionIcon
+                key={s.label}
+                component="a"
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                size={44}
+                radius="xl"
+                color="tinta"
+                variant="filled"
+              >
+                <Icon size={24} stroke={1.6} />
+              </ActionIcon>
+            )
+          })}
+        </Group>
+        <Anchor component={Link} to="/" className={classes.home}>
           yaknel.com
         </Anchor>
       </footer>
-    </>
+    </div>
   )
 }

@@ -27,15 +27,9 @@ export const claseAbierta = {
   kicker: 'Masterclass gratuita · En vivo',
   title: 'Escribir desde la cuerpa',
   lead: 'Una hora para dejar que la sensación llegue antes que la idea.',
-  when: 'Viernes 15 de enero, en vivo por YouTube',
-
-  times: [
-    { place: 'España', time: '19:00' },
-    { place: 'México y Centroamérica', time: '12:00' },
-    { place: 'Colombia, Perú, Ecuador, Panamá, Cuba', time: '13:00' },
-    { place: 'Venezuela, Puerto Rico, República Dominicana', time: '14:00' },
-    { place: 'Argentina, Chile, Uruguay', time: '15:00' },
-  ],
+  when: 'Viernes 15 de enero de 2027 · en vivo por YouTube',
+  times:
+    '19:00 Berlín · 12:00 México · 13:00 Bogotá y Lima · 14:00 Caracas, San Juan y Santo Domingo · 15:00 Buenos Aires y Santiago',
 
   form: {
     button: 'Reserva tu lugar',
@@ -60,43 +54,43 @@ export const claseAbierta = {
   whatWeDo: {
     title: 'Qué vamos a hacer',
     items: [
-      'Qué es escribir desde la cuerpa, desde tu historia y tu poética.',
-      'Una práctica en vivo: escribes conmigo, en el momento. No se escucha, se siente.',
-      'Te llevas una frase verdadera y un regalo: la guía "Escribir desde la cuerpa", para seguir escribiendo en casa.',
+      'Vamos a explorar qué significa escribir desde la cuerpa, desde las historias que viven dentro de ti.',
+      'Una práctica en vivo donde escribes en el momento, desde la escucha plena.',
     ],
   },
 
   gift: {
     kicker: 'Descarga gratuita',
     title: 'Tu regalo',
-    text: 'Al final de la clase te llevas la guía "Escribir desde la cuerpa": un escaneo y cuatro movimientos para empezar a escribir.',
+    text: 'Al final de la clase podrás llevarte la guía "Escribir desde la cuerpa".',
   },
 
   needs: {
     title: 'Qué necesitas',
-    text: 'Papel, bolígrafo y un rincón donde puedas moverte. Nada más.',
+    text: 'Papel, bolígrafo y un rincón donde puedas moverte.',
   },
 
   bio: {
     title: 'Quién te acompaña',
-    text: 'Yaknel Elorza es escritora y poeta queer venezolana, con base en Berlín, y autora de Bruma. Lleva más de quince años practicando y enseñando Ashtanga yoga, meditación y movimiento somático, y guía el taller semanal de escritura creativa en español en The Poetry Project Berlin.',
+    // Provisional: Yak va a pasar la bio nueva.
+    text: 'Yaknel Elorza es escritora y poeta queer venezolana, y autora de Bruma. Lleva más de quince años practicando y enseñando Ashtanga yoga, meditación y movimiento somático, y guía el taller semanal de escritura creativa en español en The Poetry Project Berlin.',
   },
 
   /** Vacío = no se muestra. Ejemplo: { quote: '…', author: 'M.' } */
   testimonial: null as { quote: string; author: string } | null,
 
-  /** Newsletter de Substack, al final de la página. */
-  substack: {
-    title: 'Sigo Aquí',
-    text: 'Esfumarme en el tiempo a través de la palabra habitando la cuerpa. Mi poesía, en tu correo, a través de Substack.',
-    href: 'https://yaknel.substack.com',
-    cta: 'Sígueme en Substack',
+  closing: {
+    title: 'Reserva tu lugar',
+    note: 'El registro cierra el mismo día de la clase.',
   },
 
-  closing: {
-    title: 'Viernes 15 de enero',
-    facts: '19:00 CET · 12:00 México · 13:00 Bogotá · 15:00 Buenos Aires · 60 minutos · Gratis',
-    note: 'El registro cierra el mismo día de la clase.',
+  /** Redes al pie de la página, en iconos. */
+  socials: {
+    title: 'Sigo Aquí',
+    links: [
+      { label: 'Instagram', href: 'https://www.instagram.com/yaknelelorza' },
+      { label: 'Substack', href: 'https://yaknel.substack.com' },
+    ],
   },
 
   photos: {
