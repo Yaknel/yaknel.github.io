@@ -42,11 +42,10 @@ export const claseAbierta = {
 
   forWho: {
     title: 'Para quién es',
-    intro: 'Esta clase es para ti si:',
     items: [
-      'Escribes (o quieres escribir) y sientes que la cabeza ordena demasiado pronto lo que todavía no ha salido.',
-      'Tienes una historia que vive en el cuerpo: un gesto heredado, el clima de una casa, un cansancio sin nombre.',
-      'Quieres probar una práctica de escritura distinta, sin necesidad de experiencia previa.',
+      'Escribes, o tienes una pulsión por comenzar a escribir, y te cuesta conectar: sientes que la cabeza ordena demasiado pronto lo que todavía no ha salido, lo que existe dentro de ti.',
+      'Tienes una historia que vive en la cuerpa.',
+      'Tienes curiosidad por probar una práctica de escritura distinta, sin necesidad de experiencia previa.',
     ],
   },
 

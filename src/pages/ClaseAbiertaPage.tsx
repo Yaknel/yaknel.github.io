@@ -1,4 +1,4 @@
-import { Box, Container, List, SimpleGrid, Stack, Text, Title } from '@mantine/core'
+import { Box, Container, SimpleGrid, Stack, Text, Title } from '@mantine/core'
 import { Footer } from '@/components/layout/Footer'
 import { Band } from '@/components/ui/Band'
 import { PhotoFrame } from '@/components/ui/PhotoFrame'
@@ -60,12 +60,9 @@ export default function ClaseAbiertaPage() {
 
           <Band tone="blanco" labelledBy="para-quien-title">
             <Reveal effect="up">
-              <Title id="para-quien-title" order={2} c="verde.6" ta="center">
+              <Title id="para-quien-title" order={2} c="verde.6" ta="center" mb={40}>
                 {c.forWho.title}
               </Title>
-              <Text size="lg" ta="center" mt="sm" mb={40}>
-                {c.forWho.intro}
-              </Text>
             </Reveal>
             <SimpleGrid cols={{ base: 1, md: 3 }} spacing={24}>
               {c.forWho.items.map((item, i) => (
@@ -89,14 +86,13 @@ export default function ClaseAbiertaPage() {
               <Title id="haremos-title" order={2}>
                 {c.whatWeDo.title}
               </Title>
-              <List spacing="sm" c="inherit" size="lg">
-                {c.whatWeDo.items.map((item) => (
-                  <List.Item key={item}>{item}</List.Item>
-                ))}
-              </List>
-              <Title order={3} mt="md">
-                {c.needs.title}
-              </Title>
+              {c.whatWeDo.items.map((item) => (
+                <Text key={item} size="lg">
+                  {item}
+                </Text>
+              ))}
+              <div className={classes.divider} />
+              <Title order={2}>{c.needs.title}</Title>
               <Text size="lg">{c.needs.text}</Text>
             </Split>
 

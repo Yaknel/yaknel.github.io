@@ -1,6 +1,18 @@
 .hero {
-  padding-block: 3.5rem 3rem;
+  padding-block: 3rem 3.5rem;
   background: white;
+}
+
+.heroPhoto {
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.divider {
+  width: 64px;
+  height: 2px;
+  background: white;
+  opacity: 0.8;
 }
 
 .title {
@@ -19,12 +31,12 @@
 }
 
 .lead {
-  margin-top: 1.75rem;
+  margin-top: 1.25rem;
   font-family: var(--mantine-font-family-headings);
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  line-height: 1.25;
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  line-height: 1.4;
   text-align: center;
-  color: #ae787c;
+  color: #59758b;
 }
 
 /*
@@ -67,6 +79,12 @@
   & :global(.mantine-Button-root) {
     --button-color: white;
     color: white;
+  }
+
+  /* Sin raya entre el último bloque y el pie */
+  & footer {
+    border-top: 0;
+    margin-top: 0;
   }
 
   & figure {
