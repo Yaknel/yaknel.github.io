@@ -84,6 +84,8 @@ export const claseAbierta = {
   },
 
   /** Redes al pie de la página, en iconos. */
+  footerMotto: 'Tejiendo con hilos invisibles caminos mágicos',
+
   socials: {
     title: 'Sigo Aquí',
     links: [

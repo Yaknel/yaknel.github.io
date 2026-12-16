@@ -17,3 +17,72 @@
   padding-block: 2.5rem;
   background: white;
 }
+
+.lead {
+  margin-top: 1.75rem;
+  font-family: var(--mantine-font-family-headings);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.25;
+  text-align: center;
+  color: #ae787c;
+}
+
+/*
+ * Solo la paleta C001 (59758B, 578874, AE787C, C8B439, AC92AC) y blanco.
+ * Sobre blanco el texto va en azul 59758B; sobre los bloques de color, en blanco.
+ * Se anulan aquí la tinta y los tonos claros/oscuros que usa el resto de la web.
+ */
+.landing {
+  --mantine-color-tinta-0: #59758b;
+  --mantine-color-tinta-1: #59758b;
+  --mantine-color-tinta-2: #59758b;
+  --mantine-color-tinta-3: #59758b;
+  --mantine-color-tinta-4: #59758b;
+  --mantine-color-tinta-5: #59758b;
+  --mantine-color-tinta-6: #59758b;
+  --mantine-color-tinta-7: #59758b;
+  --mantine-color-tinta-8: #59758b;
+  --mantine-color-tinta-9: #59758b;
+  --mantine-color-verde-7: #578874;
+  --mantine-color-verde-8: #578874;
+  --mantine-color-verde-9: #578874;
+  --mantine-color-text: #59758b;
+  --mantine-color-black: #59758b;
+  --mantine-color-dimmed: #59758b;
+  --mantine-color-placeholder: #ac92ac;
+  --mantine-color-gray-0: #ffffff;
+  --mantine-color-gray-2: #ac92ac;
+  --mantine-color-gray-3: #ac92ac;
+  --mantine-color-lila-0: #ffffff;
+  --mantine-color-mostaza-0: #ffffff;
+  color: #59758b;
+
+  /* Texto blanco en todos los bloques de color */
+  & :global([data-tone]:not([data-tone='blanco'])),
+  & :global([data-tone]:not([data-tone='blanco'])) :where(h1, h2, h3, p, li) {
+    color: white;
+  }
+
+  /* Texto de los botones siempre en blanco */
+  & :global(.mantine-Button-root) {
+    --button-color: white;
+    color: white;
+  }
+
+  & figure {
+    background: transparent;
+  }
+
+  & input {
+    color: #59758b;
+  }
+  & input::placeholder {
+    color: #ac92ac;
+    opacity: 1;
+  }
+
+  & ::selection {
+    background: #c8b439;
+    color: white;
+  }
+}

@@ -29,9 +29,11 @@ const tileColors = ['mostaza', 'azul', 'rosa', 'lila', 'verde']
 interface FooterProps {
   /** Versión para landings: sin botón de contacto ni línea de derechos reservados. */
   minimal?: boolean
+  /** Frase de la izquierda; por defecto, la de la web. */
+  motto?: string
 }
 
-export function Footer({ minimal = false }: FooterProps) {
+export function Footer({ minimal = false, motto = site.motto }: FooterProps) {
   const socials = site.socials.filter((s) => s.href)
 
   return (
@@ -39,7 +41,7 @@ export function Footer({ minimal = false }: FooterProps) {
       <Container size="lg" py={56}>
         <Group justify="space-between" align="center" gap="xl">
           <Text className={classes.motto} maw={260}>
-            {site.motto}
+            {motto}
           </Text>
 
           <Group component="nav" aria-label="Redes sociales" gap="lg">
