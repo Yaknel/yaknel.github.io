@@ -1,4 +1,4 @@
-import { Anchor, Box, Container, List, Stack, Text, Title } from '@mantine/core'
+import { Anchor, Box, Button, Container, List, Stack, Text, Title } from '@mantine/core'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { PhotoFrame } from '@/components/ui/PhotoFrame'
@@ -7,7 +7,7 @@ import { site } from '@/content/site'
 import { KitForm } from '@/features/masterclass/KitForm'
 import classes from './ClaseAbiertaPage.module.css'
 
-type Tone = 'blanco' | 'verde' | 'mostaza' | 'azul' | 'rosa'
+type Tone = 'blanco' | 'verde' | 'mostaza' | 'azul' | 'rosa' | 'lila'
 
 function Section({ tone, id, children }: { tone: Tone; id: string; children: ReactNode }) {
   return (
@@ -88,6 +88,21 @@ export default function ClaseAbiertaPage() {
           </ol>
         </Section>
 
+        <Section tone="lila" id="regalo">
+          <Text className={classes.kicker} c="tinta.6">
+            {c.gift.kicker}
+          </Text>
+          <Title id="regalo" order={2}>
+            {c.gift.title}
+          </Title>
+          <Box maw={420} w="100%">
+            <PhotoFrame photo={c.photos.gift} ratio={1080 / 1350} />
+          </Box>
+          <Text size="lg" className={classes.center}>
+            {c.gift.text}
+          </Text>
+        </Section>
+
         <Section tone="mostaza" id="que-necesitas">
           <Title id="que-necesitas" order={2}>
             {c.needs.title}
@@ -131,6 +146,23 @@ export default function ClaseAbiertaPage() {
           <Text size="sm" className={classes.center}>
             {c.closing.note}
           </Text>
+        </Section>
+        <Section tone="blanco" id="substack">
+          <Title id="substack" order={2} c="verde.6">
+            {c.substack.title}
+          </Title>
+          <Text size="lg" className={classes.center}>
+            {c.substack.text}
+          </Text>
+          <Button
+            component="a"
+            href={c.substack.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            color="verde"
+          >
+            {c.substack.cta}
+          </Button>
         </Section>
       </main>
 

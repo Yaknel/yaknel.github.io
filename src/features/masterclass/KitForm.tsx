@@ -20,10 +20,14 @@ export function KitForm({ id }: { id: string }) {
       return
     }
     setStatus('sending')
+    const body = new FormData(event.currentTarget)
+    // El nombre va al campo del formulario de Kit (tu_nombre) y al nombre estándar,
+    // para que el saludo {{ subscriber.first_name }} de los emails funcione.
+    body.set('fields[first_name]', String(body.get('fields[tu_nombre]') ?? ''))
     try {
       const res = await fetch(`https://app.kit.com/forms/${kitFormId}/subscriptions`, {
         method: 'POST',
-        body: new FormData(event.currentTarget),
+        body,
         headers: { Accept: 'application/json' },
       })
       setStatus(res.ok ? 'done' : 'error')
@@ -48,7 +52,8 @@ export function KitForm({ id }: { id: string }) {
     >
       <Stack gap="sm">
         <TextInput
-          name="fields[first_name]"
+          name="fields[tu_nombre]"
+          required
           id={`${id}-nombre`}
           placeholder="Tu nombre"
           aria-label="Tu nombre"

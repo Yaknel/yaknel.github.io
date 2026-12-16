@@ -22,7 +22,7 @@ export const claseAbierta = {
    * Pega aquí el número del formulario (sale en el código de inserción de Kit:
    * app.kit.com/forms/NÚMERO/subscriptions). Vacío = el formulario se ve, pero no envía.
    */
-  kitFormId: '',
+  kitFormId: '10333357',
 
   kicker: 'Masterclass gratuita · En vivo',
   title: 'Escribir desde la cuerpa',
@@ -42,7 +42,8 @@ export const claseAbierta = {
     note: 'Te llegará un email para confirmar tu lugar. Revisa también spam o promociones.',
     recording:
       'Si no puedes venir en directo, apúntate igual: la grabación estará disponible 48 horas.',
-    success: 'Casi está. Revisa tu correo y pulsa Confirmar mi lugar para recibir el link.',
+    success:
+      '¡Ya casi estás dentro! Revisa tu correo y pulsa "Confirmar mi lugar" para recibir el enlace de la sesión. Si no lo ves, mira en spam o promociones.',
     error: 'No se pudo enviar. Inténtalo de nuevo en un momento.',
   },
 
@@ -61,8 +62,14 @@ export const claseAbierta = {
     items: [
       'Qué es escribir desde la cuerpa, desde tu historia y tu poética.',
       'Una práctica en vivo: escribes conmigo, en el momento. No se escucha, se siente.',
-      'Te llevas una frase verdadera y un regalo: "Cartografía de una cuerpa: mapa para escribir desde la intuición", para seguir escribiendo en casa.',
+      'Te llevas una frase verdadera y un regalo: la guía "Escribir desde la cuerpa", para seguir escribiendo en casa.',
     ],
+  },
+
+  gift: {
+    kicker: 'Descarga gratuita',
+    title: 'Tu regalo',
+    text: 'Al final de la clase te llevas la guía "Escribir desde la cuerpa": un escaneo y cuatro movimientos para empezar a escribir.',
   },
 
   needs: {
@@ -78,6 +85,14 @@ export const claseAbierta = {
   /** Vacío = no se muestra. Ejemplo: { quote: '…', author: 'M.' } */
   testimonial: null as { quote: string; author: string } | null,
 
+  /** Newsletter de Substack, al final de la página. */
+  substack: {
+    title: 'Sigo Aquí',
+    text: 'Esfumarme en el tiempo a través de la palabra habitando la cuerpa. Mi poesía, en tu correo, a través de Substack.',
+    href: 'https://yaknel.substack.com',
+    cta: 'Sígueme en Substack',
+  },
+
   closing: {
     title: 'Viernes 15 de enero',
     facts: '19:00 CET · 12:00 México · 13:00 Bogotá · 15:00 Buenos Aires · 60 minutos · Gratis',
@@ -86,6 +101,10 @@ export const claseAbierta = {
 
   photos: {
     hero: img('4.jpg', 'Yaknel con la cabeza hacia atrás sobre un fondo pintado de morado', '36% 50%'),
+    gift: img(
+      'regalo-escribir-desde-la-cuerpa.jpg',
+      'Portada de la guía gratuita Escribir desde la cuerpa: un escaneo y cuatro movimientos para empezar a escribir',
+    ),
     needs: img('escritura.jpg', 'Una mano escribiendo en un cuaderno sobre una mesa de madera'),
     bio: img('img_20210616_182151.jpg', 'Retrato de Yaknel Elorza'),
   },

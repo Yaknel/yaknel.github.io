@@ -32,6 +32,9 @@
     background: var(--mantine-color-azul-6);
     color: white;
   }
+  &[data-tone='lila'] {
+    background: var(--mantine-color-lila-6);
+  }
   &[data-tone='rosa'] {
     background: var(--mantine-color-rosa-6);
     color: white;
