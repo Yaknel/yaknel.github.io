@@ -72,8 +72,7 @@ export const claseAbierta = {
 
   bio: {
     title: 'Quién te acompaña',
-    // Provisional: Yak va a pasar la bio nueva.
-    text: 'Yaknel Elorza es escritora y poeta queer venezolana, y autora de Bruma. Lleva más de quince años practicando y enseñando Ashtanga yoga, meditación y movimiento somático, y guía el taller semanal de escritura creativa en español en The Poetry Project Berlin.',
+    text: 'Yaknel Elorza confía en el poder de la escritura. Reactiva lenguas, cuenta las historias que pasan desapercibidas e imagina futuros alternativos. Es autora de Bruma, colaboró en la Porto Design Biennale ’21 y facilita talleres de escritura somática. Su escritura es un acto de autoría propia frente al lenguaje, la traducción y la identidad: una voz que se niega a ser traducida en los términos de alguien más.',
   },
 
   /** Vacío = no se muestra. Ejemplo: { quote: '…', author: 'M.' } */
