@@ -24,6 +24,12 @@ const oldPaths: Record<string, string> = {
 
 // Cada página se carga bajo demanda (code splitting por ruta).
 export const routes: RouteObject[] = [
+  // Landing de la masterclass: página sola, sin menú ni pie de la web.
+  {
+    path: '/clase-abierta',
+    ErrorBoundary: RouteError,
+    lazy: page(() => import('@/pages/ClaseAbiertaPage')),
+  },
   {
     path: '/',
     Component: AppLayout,

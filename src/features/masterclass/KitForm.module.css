@@ -1,0 +1,33 @@
+/* Caja del formulario: lila con letra blanca */
+.box {
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+  padding: 1.5rem;
+  background: var(--mantine-color-lila-6);
+  color: white;
+}
+
+.input {
+  background: white;
+  border: 0;
+  color: var(--mantine-color-tinta-6);
+}
+
+.button {
+  font-family: var(--mantine-font-family-headings);
+  font-weight: 400;
+  font-size: 1.25rem;
+}
+
+.note {
+  line-height: 1.4;
+  text-align: center;
+}
+
+.success {
+  font-family: var(--mantine-font-family-headings);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  text-align: center;
+}

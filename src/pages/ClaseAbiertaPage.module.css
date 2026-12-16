@@ -1,0 +1,127 @@
+.top {
+  display: flex;
+  justify-content: center;
+  padding: 1.25rem 1rem 0;
+}
+
+.brand {
+  font-family: var(--mantine-font-family-headings);
+  font-size: 1.35rem;
+  color: var(--mantine-color-tinta-6);
+}
+
+.section {
+  padding-block: 3.5rem;
+  color: var(--mantine-color-tinta-6);
+
+  @media (min-width: $mantine-breakpoint-md) {
+    padding-block: 4.5rem;
+  }
+
+  &[data-tone='blanco'] {
+    background: white;
+  }
+  &[data-tone='verde'] {
+    background: var(--mantine-color-verde-6);
+    color: white;
+  }
+  &[data-tone='mostaza'] {
+    background: var(--mantine-color-mostaza-6);
+  }
+  &[data-tone='azul'] {
+    background: var(--mantine-color-azul-6);
+    color: white;
+  }
+  &[data-tone='rosa'] {
+    background: var(--mantine-color-rosa-6);
+    color: white;
+  }
+
+  & h2 {
+    color: inherit;
+    text-align: center;
+  }
+}
+
+.kicker {
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mantine-color-rosa-7);
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2.6rem, 8vw, 4.2rem);
+  text-align: center;
+  color: var(--mantine-color-tinta-6);
+}
+
+.center {
+  text-align: center;
+}
+
+.times {
+  width: 100%;
+  max-width: 440px;
+  margin: 0;
+}
+
+.timeRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--mantine-color-lila-3);
+
+  & dt {
+    margin: 0;
+  }
+  & dd {
+    margin: 0;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}
+
+.list {
+  color: inherit;
+  max-width: 560px;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+  display: grid;
+  gap: 1.25rem;
+  max-width: 560px;
+
+  & li {
+    counter-increment: paso;
+    position: relative;
+    padding-left: 3rem;
+    font-size: var(--mantine-font-size-lg);
+    line-height: 1.5;
+  }
+
+  & li::before {
+    content: counter(paso);
+    position: absolute;
+    left: 0;
+    top: -0.15rem;
+    font-family: var(--mantine-font-family-headings);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--mantine-color-lila-6);
+  }
+}
+
+.footer {
+  padding: 1.5rem;
+  text-align: center;
+  background: var(--mantine-color-tinta-6);
+  color: white;
+}
