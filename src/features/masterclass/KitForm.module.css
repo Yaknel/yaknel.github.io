@@ -1,36 +1,9 @@
-/* Caja del formulario: lila con letra tinta, para que se lea bien */
-.box {
+.form {
   width: 100%;
-  max-width: 440px;
-  margin-inline: auto;
-  padding: 1.5rem;
-  background: #ac92ac;
-  color: #2d3b46;
-  font-family: var(--mantine-font-family-headings);
+  max-width: 420px;
 }
 
 .input {
   background: white;
   border: 0;
-  color: #2d3b46;
-  font-family: var(--mantine-font-family-headings);
-}
-
-.button {
-  font-family: var(--mantine-font-family-headings);
-  font-weight: 400;
-  font-size: 1.25rem;
-}
-
-.note {
-  font-family: var(--mantine-font-family-headings);
-  line-height: 1.4;
-  text-align: center;
-}
-
-.success {
-  font-family: var(--mantine-font-family-headings);
-  font-size: 1.25rem;
-  line-height: 1.4;
-  text-align: center;
 }

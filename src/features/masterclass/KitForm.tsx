@@ -5,11 +5,17 @@ import classes from './KitForm.module.css'
 
 type Status = 'idle' | 'sending' | 'done' | 'error'
 
+interface KitFormProps {
+  id: string
+  /** Color del botón (de la paleta). */
+  buttonColor?: 'verde' | 'mostaza' | 'azul' | 'rosa' | 'lila'
+}
+
 /**
- * Formulario propio con el estilo de la web que envía los datos al formulario de Kit.
+ * Formulario con el estilo de la web que envía los datos al formulario de Kit.
  * Kit se encarga del resto: email de confirmación (email 1) y los envíos programados.
  */
-export function KitForm({ id }: { id: string }) {
+export function KitForm({ id, buttonColor = 'mostaza' }: KitFormProps) {
   const { kitFormId, form } = claseAbierta
   const [status, setStatus] = useState<Status>('idle')
 
@@ -38,8 +44,10 @@ export function KitForm({ id }: { id: string }) {
 
   if (status === 'done') {
     return (
-      <div className={classes.box} role="status">
-        <Text className={classes.success}>{form.success}</Text>
+      <div className={classes.form} role="status">
+        <Text size="lg" fw={700}>
+          {form.success}
+        </Text>
       </div>
     )
   }
@@ -47,7 +55,7 @@ export function KitForm({ id }: { id: string }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className={classes.box}
+      className={classes.form}
       aria-label="Reserva tu lugar en la masterclass"
     >
       <Stack gap="sm">
@@ -70,14 +78,7 @@ export function KitForm({ id }: { id: string }) {
           autoComplete="email"
           classNames={{ input: classes.input }}
         />
-        <Button
-          type="submit"
-          color="tinta"
-          size="lg"
-          fullWidth
-          loading={status === 'sending'}
-          className={classes.button}
-        >
+        <Button type="submit" color={buttonColor} fullWidth loading={status === 'sending'}>
           {form.button}
         </Button>
         {status === 'error' && (
@@ -85,9 +86,7 @@ export function KitForm({ id }: { id: string }) {
             {form.error}
           </Text>
         )}
-        <Text size="sm" className={classes.note}>
-          {form.note}
-        </Text>
+        <Text size="sm">{form.note}</Text>
       </Stack>
     </form>
   )

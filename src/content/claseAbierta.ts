@@ -25,7 +25,9 @@ export const claseAbierta = {
   kitFormId: '10333357',
 
   kicker: 'Masterclass gratuita · En vivo',
-  title: 'Escribir desde la cuerpa',
+  facts: ['Viernes 15 de enero de 2027', '19:00 hora de Berlín', '60 minutos', 'En vivo por YouTube', 'Grabación 48 horas'],
+  price: 'Gratis',
+  title: 'Escribir desde la cuerpa.',
   lead: 'Una hora para dejar que la sensación llegue antes que la idea.',
   when: 'Viernes 15 de enero de 2027 · en vivo por YouTube',
   times:
@@ -79,6 +81,7 @@ export const claseAbierta = {
   testimonial: null as { quote: string; author: string } | null,
 
   closing: {
+    kicker: 'Masterclass gratuita · Viernes 15 de enero de 2027',
     title: 'Reserva tu lugar',
     note: 'El registro cierra el mismo día de la clase.',
   },
@@ -93,7 +96,7 @@ export const claseAbierta = {
   },
 
   photos: {
-    hero: img('4.jpg', 'Yaknel con la cabeza hacia atrás sobre un fondo pintado de morado', '36% 50%'),
+    hero: img('4.jpg', 'Yaknel con la cabeza hacia atrás sobre un fondo pintado de morado', '30% 50%'),
     gift: img(
       'regalo-escribir-desde-la-cuerpa.jpg',
       'Portada de la guía gratuita Escribir desde la cuerpa: un escaneo y cuatro movimientos para empezar a escribir',

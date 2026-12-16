@@ -1,44 +1,22 @@
-import { ActionIcon, Anchor, Box, Container, Group, List, Stack, Text, Title } from '@mantine/core'
+import { Box, Group, SimpleGrid, Stack, Text, Title } from '@mantine/core'
 import { IconBrandInstagram, IconNews } from '@tabler/icons-react'
-import type { ReactNode } from 'react'
-import { Link } from 'react-router'
-import { PhotoFrame } from '@/components/ui/PhotoFrame'
+import { Band } from '@/components/ui/Band'
+import { Reveal } from '@/components/ui/Reveal'
+import { Split } from '@/components/ui/Split'
 import { claseAbierta as c } from '@/content/claseAbierta'
 import { site } from '@/content/site'
 import { KitForm } from '@/features/masterclass/KitForm'
+import sections from '@/features/sections.module.css'
 import classes from './ClaseAbiertaPage.module.css'
 
-type Tone = 'blanco' | 'azul' | 'mostaza' | 'tinta' | 'rosa'
-
-function Section({
-  tone,
-  id,
-  size = 640,
-  children,
-}: {
-  tone: Tone
-  id: string
-  size?: number
-  children: ReactNode
-}) {
-  return (
-    <Box component="section" aria-labelledby={id} className={classes.section} data-tone={tone}>
-      <Container size={size}>
-        <Stack gap="lg" align="center">
-          {children}
-        </Stack>
-      </Container>
-    </Box>
-  )
-}
-
 const socialIcons = { Instagram: IconBrandInstagram, Substack: IconNews } as const
+const socialColors = ['rosa', 'mostaza'] as const
 
-/** Landing de la masterclass gratuita: una columna, sin menú, con el formulario arriba y al final. */
+/** Landing de la masterclass gratuita, con el mismo diseño que la página del taller. */
 export default function ClaseAbiertaPage() {
   const fullTitle = `${c.seo.title} · ${site.name}`
   return (
-    <div className={classes.page}>
+    <>
       <title>{fullTitle}</title>
       <meta name="description" content={c.seo.description} />
       <meta property="og:title" content={fullTitle} />
@@ -46,129 +24,167 @@ export default function ClaseAbiertaPage() {
       <meta property="og:image" content={`https://yaknel.com${c.seo.image}`} />
       <meta name="twitter:card" content="summary_large_image" />
 
-      <header className={classes.top}>
-        <Anchor component={Link} to="/" className={classes.brand} underline="never">
-          {site.name}
-        </Anchor>
-      </header>
-
-      <main id="contenido">
-        {/* Arriba: título, fecha, horas y formulario */}
-        <Section tone="blanco" id="titulo">
-          <Text className={classes.kicker}>{c.kicker}</Text>
-          <Title id="titulo" order={1} className={classes.title}>
+      {/* Arriba: bloque de color con datos y formulario, junto a la foto */}
+      <Split tone="verde" photo={c.photos.hero} labelledBy="clase-title" priority>
+        <div className="stagger">
+          <Text size="sm" fw={700} className={sections.kind}>
+            {c.kicker}
+          </Text>
+          <Title id="clase-title" order={1} mt="md">
             {c.title}
           </Title>
-          <Text className={classes.lead}>{c.lead}</Text>
-          <PhotoFrame photo={c.photos.hero} ratio={3 / 2} priority />
-          <Stack gap={6} align="center">
-            <Text className={classes.when}>{c.when}</Text>
-            <Text className={classes.times}>{c.times}</Text>
-          </Stack>
-          <KitForm id="form-arriba" />
-          <Text className={classes.small}>{c.form.recording}</Text>
-        </Section>
+          <Text size="lg" mt="md">
+            {c.lead}
+          </Text>
+          <Group gap={8} mt="lg">
+            {c.facts.map((f) => (
+              <span key={f} className={sections.role}>
+                {f}
+              </span>
+            ))}
+            <span className={sections.price}>{c.price}</span>
+          </Group>
+          <Text size="sm" mt="md" className={classes.times}>
+            {c.times}
+          </Text>
+          <Box mt="lg">
+            <KitForm id="form-arriba" buttonColor="mostaza" />
+          </Box>
+          <Text size="sm" mt="sm" fs="italic">
+            {c.form.recording}
+          </Text>
+        </div>
+      </Split>
 
-        <Section tone="azul" id="para-quien">
-          <Title id="para-quien" order={2}>
+      <Band tone="blanco" labelledBy="para-quien-title">
+        <Reveal effect="up">
+          <Title id="para-quien-title" order={2} c="verde.6" ta="center">
             {c.forWho.title}
           </Title>
-          <Text className={classes.body}>{c.forWho.intro}</Text>
-          <List spacing="md" className={classes.list}>
-            {c.forWho.items.map((item) => (
-              <List.Item key={item}>{item}</List.Item>
-            ))}
-          </List>
-        </Section>
+          <Text size="lg" ta="center" mt="sm" mb={40}>
+            {c.forWho.intro}
+          </Text>
+        </Reveal>
+        <SimpleGrid cols={{ base: 1, md: 3 }} spacing={24}>
+          {c.forWho.items.map((item, i) => (
+            <Reveal key={item} effect="up" delay={i * 120}>
+              <Box
+                p="xl"
+                h="100%"
+                className={sections.card}
+                data-tone={(['rosa', 'mostaza', 'azul'] as const)[i % 3]}
+              >
+                <Text size="lg">{item}</Text>
+              </Box>
+            </Reveal>
+          ))}
+        </SimpleGrid>
+      </Band>
 
-        <Section tone="blanco" id="que-haremos" size={820}>
-          <Title id="que-haremos" order={2}>
+      <Band tone="blanco" labelledBy="haremos-title">
+        <Reveal effect="up">
+          <Title id="haremos-title" order={2} c="verde.6" ta="center" mb={40}>
             {c.whatWeDo.title}
           </Title>
-          <ol className={classes.steps}>
-            {c.whatWeDo.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ol>
-          {/* El regalo: texto a la izquierda, imagen a la derecha */}
-          <div className={classes.gift}>
-            <Stack gap="xs" className={classes.giftText}>
-              <Text className={classes.kicker}>{c.gift.kicker}</Text>
-              <Title order={3} className={classes.giftTitle}>
-                {c.gift.title}
-              </Title>
-              <Text className={classes.body}>{c.gift.text}</Text>
-            </Stack>
-            <Box className={classes.giftImage}>
-              <PhotoFrame photo={c.photos.gift} ratio={1080 / 1350} />
-            </Box>
-          </div>
-        </Section>
+        </Reveal>
+        <SimpleGrid cols={{ base: 1, md: 2 }} spacing={24} maw={860} mx="auto">
+          {c.whatWeDo.items.map((item, i) => (
+            <Reveal key={item} effect="up" delay={i * 120}>
+              <Stack
+                gap="sm"
+                p="xl"
+                h="100%"
+                className={sections.card}
+                data-tone={(['azul', 'lila'] as const)[i % 2]}
+              >
+                <Text className={sections.stepNumber}>0{i + 1}</Text>
+                <Text size="lg">{item}</Text>
+              </Stack>
+            </Reveal>
+          ))}
+        </SimpleGrid>
+      </Band>
 
-        <Section tone="mostaza" id="que-necesitas">
-          <Title id="que-necesitas" order={2}>
-            {c.needs.title}
-          </Title>
-          <PhotoFrame photo={c.photos.needs} ratio={3 / 2} />
-          <Text className={classes.body}>{c.needs.text}</Text>
-        </Section>
+      {/* El regalo: texto a la izquierda, imagen a la derecha */}
+      <Split tone="lila" photo={c.photos.gift} photoFit="contain" labelledBy="regalo-title">
+        <Text size="sm" fw={700} className={sections.kind}>
+          {c.gift.kicker}
+        </Text>
+        <Title id="regalo-title" order={2}>
+          {c.gift.title}
+        </Title>
+        <Text size="lg">{c.gift.text}</Text>
+      </Split>
 
-        <Section tone="blanco" id="quien">
-          <Title id="quien" order={2}>
-            {c.bio.title}
-          </Title>
-          <Box w={260}>
-            <PhotoFrame photo={c.photos.bio} ratio={3 / 4} />
-          </Box>
-          <Text className={classes.body}>{c.bio.text}</Text>
-        </Section>
+      <Split tone="mostaza" photo={c.photos.needs} photoFirst labelledBy="necesitas-title">
+        <Title id="necesitas-title" order={2}>
+          {c.needs.title}
+        </Title>
+        <Text size="lg">{c.needs.text}</Text>
+      </Split>
 
-        {c.testimonial && (
-          <Section tone="rosa" id="testimonio">
-            <Text id="testimonio" className={classes.kicker}>
-              Testimonio
+      <Split tone="azul" photo={c.photos.bio} labelledBy="quien-title">
+        <Text size="sm" fw={700} className={sections.kind}>
+          {c.bio.title}
+        </Text>
+        <Title id="quien-title" order={2}>
+          {site.name}
+        </Title>
+        <Text>{c.bio.text}</Text>
+      </Split>
+
+      {c.testimonial && (
+        <Band tone="blanco" labelledBy="testimonio-title" size="sm">
+          <Box p="xl" className={sections.quote} data-tone="rosa">
+            <Text id="testimonio-title" size="lg">
+              “{c.testimonial.quote}”
             </Text>
-            <Text className={classes.lead}>“{c.testimonial.quote}”</Text>
-            <Text fw={700}>{c.testimonial.author}</Text>
-          </Section>
-        )}
+            <Text fw={700} mt="sm">
+              {c.testimonial.author}
+            </Text>
+          </Box>
+        </Band>
+      )}
 
-        <Section tone="tinta" id="cierre">
-          <Title id="cierre" order={2}>
-            {c.closing.title}
+      <Band tone="mostaza" labelledBy="cierre-title" size="sm">
+        <Reveal effect="up">
+          <Stack align="center" ta="center" gap="md">
+            <Text size="sm" fw={700} className={sections.kind}>
+              {c.closing.kicker}
+            </Text>
+            <Title id="cierre-title" order={2} c="verde.9">
+              {c.closing.title}
+            </Title>
+            <KitForm id="form-abajo" buttonColor="verde" />
+            <Text size="sm">{c.closing.note}</Text>
+          </Stack>
+        </Reveal>
+      </Band>
+
+      <Band tone="blanco" labelledBy="sigo-title" size="sm">
+        <Group justify="center" gap="lg">
+          <Title id="sigo-title" order={3} c="verde.6">
+            {c.socials.title}
           </Title>
-          <KitForm id="form-abajo" />
-          <Text className={classes.small}>{c.closing.note}</Text>
-        </Section>
-      </main>
-
-      <footer className={classes.footer}>
-        <Text className={classes.footerTitle}>{c.socials.title}</Text>
-        <Group gap="sm" justify="center">
-          {c.socials.links.map((s) => {
+          {c.socials.links.map((s, i) => {
             const Icon = socialIcons[s.label as keyof typeof socialIcons]
             return (
-              <ActionIcon
+              <a
                 key={s.label}
-                component="a"
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                size={44}
-                radius="xl"
-                color="tinta"
-                variant="filled"
+                title={s.label}
+                className={classes.tile}
+                style={{ backgroundColor: `var(--mantine-color-${socialColors[i % 2]}-6)` }}
               >
-                <Icon size={24} stroke={1.6} />
-              </ActionIcon>
+                <Icon size={24} stroke={1.8} />
+              </a>
             )
           })}
         </Group>
-        <Anchor component={Link} to="/" className={classes.home}>
-          yaknel.com
-        </Anchor>
-      </footer>
-    </div>
+      </Band>
+    </>
   )
 }
