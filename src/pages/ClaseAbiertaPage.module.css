@@ -1,23 +1,19 @@
-.times {
-  line-height: 1.5;
-  opacity: 0.95;
+.hero {
+  padding-block: 3.5rem 3rem;
+  background: white;
 }
 
-.tile {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  color: white;
-  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-
-  @mixin hover {
-    transform: translateY(-4px) rotate(-3deg);
-  }
+.title {
+  font-size: clamp(2.6rem, 7vw, 4.4rem);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tile {
-    transition: none;
-  }
+.formWrap {
+  display: flex;
+  justify-content: center;
+}
+
+/* Los bloques de color con foto, con aire arriba y abajo para separarlos del resto */
+.splits {
+  padding-block: 2.5rem;
+  background: white;
 }

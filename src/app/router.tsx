@@ -24,6 +24,12 @@ const oldPaths: Record<string, string> = {
 
 // Cada página se carga bajo demanda (code splitting por ruta).
 export const routes: RouteObject[] = [
+  // Landing de la masterclass: sin menú arriba, con el pie de la web (versión corta).
+  {
+    path: '/clase-abierta',
+    ErrorBoundary: RouteError,
+    lazy: page(() => import('@/pages/ClaseAbiertaPage')),
+  },
   {
     path: '/',
     Component: AppLayout,
@@ -32,7 +38,6 @@ export const routes: RouteObject[] = [
       { index: true, lazy: page(() => import('@/pages/HomePage')) },
       { path: 'escritura', lazy: page(() => import('@/pages/WritingPage')) },
       { path: 'taller', lazy: page(() => import('@/pages/SomaticaPage')) },
-      { path: 'clase-abierta', lazy: page(() => import('@/pages/ClaseAbiertaPage')) },
       { path: 'trabaja-conmigo', lazy: page(() => import('@/pages/WorkWithMePage')) },
       {
         path: 'trabaja-conmigo/lectura-editorial',

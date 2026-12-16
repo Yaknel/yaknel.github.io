@@ -9,13 +9,15 @@ interface KitFormProps {
   id: string
   /** Color del botón (de la paleta). */
   buttonColor?: 'verde' | 'mostaza' | 'azul' | 'rosa' | 'lila'
+  /** 'row': nombre, email y botón en una línea (en pantallas anchas). */
+  layout?: 'stack' | 'row'
 }
 
 /**
  * Formulario con el estilo de la web que envía los datos al formulario de Kit.
  * Kit se encarga del resto: email de confirmación (email 1) y los envíos programados.
  */
-export function KitForm({ id, buttonColor = 'mostaza' }: KitFormProps) {
+export function KitForm({ id, buttonColor = 'mostaza', layout = 'stack' }: KitFormProps) {
   const { kitFormId, form } = claseAbierta
   const [status, setStatus] = useState<Status>('idle')
 
@@ -56,37 +58,48 @@ export function KitForm({ id, buttonColor = 'mostaza' }: KitFormProps) {
     <form
       onSubmit={handleSubmit}
       className={classes.form}
+      data-layout={layout}
       aria-label="Reserva tu lugar en la masterclass"
     >
       <Stack gap="sm">
-        <TextInput
-          name="fields[tu_nombre]"
-          required
-          id={`${id}-nombre`}
-          placeholder="Tu nombre"
-          aria-label="Tu nombre"
-          autoComplete="given-name"
-          classNames={{ input: classes.input }}
-        />
-        <TextInput
-          name="email_address"
-          id={`${id}-email`}
-          type="email"
-          required
-          placeholder="Tu email"
-          aria-label="Tu email"
-          autoComplete="email"
-          classNames={{ input: classes.input }}
-        />
-        <Button type="submit" color={buttonColor} fullWidth loading={status === 'sending'}>
-          {form.button}
-        </Button>
+        <div className={classes.fields}>
+          <TextInput
+            name="fields[tu_nombre]"
+            required
+            id={`${id}-nombre`}
+            placeholder="Tu nombre"
+            aria-label="Tu nombre"
+            autoComplete="given-name"
+            classNames={{ input: classes.input }}
+          />
+          <TextInput
+            name="email_address"
+            id={`${id}-email`}
+            type="email"
+            required
+            placeholder="Tu email"
+            aria-label="Tu email"
+            autoComplete="email"
+            classNames={{ input: classes.input }}
+          />
+          <Button
+            type="submit"
+            color={buttonColor}
+            fullWidth={layout === 'stack'}
+            loading={status === 'sending'}
+            className={classes.button}
+          >
+            {form.button}
+          </Button>
+        </div>
         {status === 'error' && (
           <Text size="sm" fw={700} role="alert">
             {form.error}
           </Text>
         )}
-        <Text size="sm">{form.note}</Text>
+        <Text size="sm" ta={layout === 'row' ? 'center' : undefined}>
+          {form.note}
+        </Text>
       </Stack>
     </form>
   )

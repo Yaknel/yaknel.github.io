@@ -25,19 +25,16 @@ export const claseAbierta = {
   kitFormId: '10333357',
 
   kicker: 'Masterclass gratuita · En vivo',
-  facts: ['Viernes 15 de enero de 2027', '19:00 hora de Berlín', '60 minutos', 'En vivo por YouTube', 'Grabación 48 horas'],
-  price: 'Gratis',
   title: 'Escribir desde la cuerpa.',
-  lead: 'Una hora para dejar que la sensación llegue antes que la idea.',
-  when: 'Viernes 15 de enero de 2027 · en vivo por YouTube',
+  lead: 'Herramientas para acceder a las historias desde la intuición.',
+  when: 'Viernes 15 de enero de 2027',
+  details: 'En vivo por YouTube · 60 minutos · Gratis · Grabación en diferido',
   times:
     '19:00 Berlín · 12:00 México · 13:00 Bogotá y Lima · 14:00 Caracas, San Juan y Santo Domingo · 15:00 Buenos Aires y Santiago',
 
   form: {
     button: 'Reserva tu lugar',
     note: 'Te llegará un email para confirmar tu lugar. Revisa también spam o promociones.',
-    recording:
-      'Si no puedes venir en directo, apúntate igual: la grabación estará disponible 48 horas.',
     success:
       '¡Ya casi estás dentro! Revisa tu correo y pulsa "Confirmar mi lugar" para recibir el enlace de la sesión. Si no lo ves, mira en spam o promociones.',
     error: 'No se pudo enviar. Inténtalo de nuevo en un momento.',
@@ -56,8 +53,8 @@ export const claseAbierta = {
   whatWeDo: {
     title: 'Qué vamos a hacer',
     items: [
-      'Vamos a explorar qué significa escribir desde la cuerpa, desde las historias que viven dentro de ti.',
-      'Una práctica en vivo donde escribes en el momento, desde la escucha plena.',
+      'Vamos a explorar qué significa escribir desde la cuerpa, desde las historias que viven dentro de ti, a través de la intuición.',
+      'Una práctica en vivo en donde escribes en el momento, desde la escucha plena.',
     ],
   },
 
@@ -74,7 +71,7 @@ export const claseAbierta = {
 
   bio: {
     title: 'Quién te acompaña',
-    text: 'Yaknel Elorza confía en el poder de la escritura. Reactiva lenguas, cuenta las historias que pasan desapercibidas e imagina futuros alternativos. Es autora de Bruma, colaboró en la Porto Design Biennale ’21 y facilita talleres de escritura somática. Su escritura es un acto de autoría propia frente al lenguaje, la traducción y la identidad: una voz que se niega a ser traducida en los términos de alguien más.',
+    text: 'Confío en el poder de la escritura. Cuento historias que pasan desapercibidas, imaginando futuros alternativos. Soy autora de Bruma, colaboré en la Porto Design Biennale 2021 y facilito talleres de escritura somática. Mi escritura es un acto de autoría propia frente al lenguaje, la traducción y la identidad. Escribo con más de quince años de experiencia en prácticas somáticas, movimiento, meditación y escritura intuitiva.',
   },
 
   /** Vacío = no se muestra. Ejemplo: { quote: '…', author: 'M.' } */
