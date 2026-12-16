@@ -26,20 +26,18 @@ export default function ClaseAbiertaPage() {
         <main id="contenido">
           {/* Arriba: título y foto */}
           <Box component="section" aria-labelledby="clase-title" className={classes.hero}>
-            <Container size="md">
-              <Stack align="center" ta="center" gap="md" className="stagger">
-                <Text size="sm" fw={700} className={sections.kind} c="white">
-                  {c.kicker}
-                </Text>
-                <Title id="clase-title" order={1} c="white" className={classes.title}>
-                  {c.title}
-                </Title>
-              </Stack>
-              <Box mt={36}>
-                <PhotoFrame photo={c.photos.hero} ratio={16 / 9} priority />
-              </Box>
+            <div className={classes.heroPhoto}>
+              <img src={c.photos.hero.src} alt={c.photos.hero.alt} loading="eager" />
+            </div>
+            <div className={classes.heroText}>
+              <Title id="clase-title" order={1} c="white" className={classes.title}>
+                {c.title}
+              </Title>
+              <Text size="sm" fw={700} className={sections.kind} c="white">
+                {c.kicker}
+              </Text>
               <Text className={classes.lead}>{c.lead}</Text>
-            </Container>
+            </div>
           </Box>
 
           {/* Fecha, horas y formulario */}
@@ -145,7 +143,7 @@ export default function ClaseAbiertaPage() {
           <Band tone="azul" labelledBy="cierre-title" size="sm">
             <Reveal effect="up">
               <Stack align="center" ta="center" gap="md">
-                <Text size="sm" fw={700} className={sections.kind}>
+                <Text size="sm" fw={700} className={`${sections.kind} ${classes.ocre}`}>
                   {c.closing.kicker}
                 </Text>
                 <Title id="cierre-title" order={2}>
@@ -158,7 +156,7 @@ export default function ClaseAbiertaPage() {
           </Band>
         </main>
 
-        <Footer minimal motto={c.footerMotto} />
+        <Footer minimal motto={c.footerMotto} mottoColor="#ac92ac" />
       </div>
     </>
   )

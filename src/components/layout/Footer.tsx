@@ -31,16 +31,22 @@ interface FooterProps {
   minimal?: boolean
   /** Frase de la izquierda; por defecto, la de la web. */
   motto?: string
+  /** Color de la frase (de la paleta). Por defecto, verde. */
+  mottoColor?: string
 }
 
-export function Footer({ minimal = false, motto = site.motto }: FooterProps) {
+export function Footer({ minimal = false, motto = site.motto, mottoColor }: FooterProps) {
   const socials = site.socials.filter((s) => s.href)
 
   return (
     <footer className={classes.footer}>
       <Container size="lg" py={56}>
         <Group justify="space-between" align="center" gap="xl">
-          <Text className={classes.motto} maw={260}>
+          <Text
+            className={classes.motto}
+            maw={260}
+            style={mottoColor ? { color: mottoColor } : undefined}
+          >
             {motto}
           </Text>
 

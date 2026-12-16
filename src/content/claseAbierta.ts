@@ -96,7 +96,7 @@ export const claseAbierta = {
   },
 
   photos: {
-    hero: img('4.jpg', 'Yaknel con la cabeza hacia atrás sobre un fondo pintado de morado', '30% 50%'),
+    hero: img('masterclass-hero.jpg', 'Yaknel con la cabeza hacia atrás sobre un fondo pintado de morado', '30% 50%'),
     gift: img(
       'regalo-escribir-desde-la-cuerpa.jpg',
       'Portada de la guía gratuita Escribir desde la cuerpa: un escaneo y cuatro movimientos para empezar a escribir',
