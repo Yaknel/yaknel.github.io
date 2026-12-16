@@ -9,9 +9,14 @@
   }
 }
 
-/* Foto de borde a borde, sin márgenes blancos */
+/* Foto de borde a borde, sin márgenes blancos; a la derecha en pantallas anchas */
 .heroPhoto {
   aspect-ratio: 3 / 2;
+  overflow: hidden;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    order: 2;
+  }
 
   @media (min-width: $mantine-breakpoint-md) {
     aspect-ratio: auto;
