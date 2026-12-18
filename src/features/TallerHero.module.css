@@ -1,0 +1,25 @@
+.list {
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+}
+.row {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding-top: 0.6rem;
+}
+.big {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  white-space: nowrap;
+}
+.strip {
+  background: #59758b;
+  color: white;
+  margin-top: 1.25rem;
+}
+.stripInner {
+  max-width: 1290px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
