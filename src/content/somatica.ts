@@ -19,7 +19,7 @@ export const somatica = {
     'Ciudad de México 10:00 · Bogotá y Lima 11:00 · Caracas, Puerto Rico y Santo Domingo 12:00 · Buenos Aires y Santiago 13:00',
   price: '45 € · precio especial hasta el lunes 25 de enero',
   priceNote:
-    'Pago único por el taller de enero. Después, cada taller cuesta 65 €. Si entras ahora como fundadora, mantienes el precio de 45 € en los siguientes talleres.',
+    'Pago único por el taller de enero. A partir de febrero, cada taller cuesta 65 €.',
   cta: 'Quiero reservar mi lugar',
   // Reserva: de momento lleva al formulario de contacto. Pega aquí tu enlace de pago cuando lo tengas.
   bookingHref: '/contacto?asunto=taller-mensual',
@@ -102,7 +102,7 @@ export const somatica = {
     },
     {
       q: '¿Cuánto cuesta?',
-      a: 'El precio normal es 65 € por taller. Hasta el lunes 25 de enero, el taller de enero cuesta 45 €, en un pago único. Quienes entran ahora como fundadoras mantienen el precio de 45 € en los siguientes talleres. Pagas cada taller por separado, sin suscripción.',
+      a: 'El precio normal es 65 € por taller. Hasta el lunes 25 de enero, el taller de enero cuesta 45 €, en un pago único. A partir de febrero, cada taller cuesta 65 €. Pagas cada taller por separado, sin suscripción.',
     },
     {
       q: '¿Qué significa una herramienta distinta cada mes?',
