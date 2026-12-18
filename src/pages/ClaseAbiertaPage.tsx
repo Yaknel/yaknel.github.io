@@ -12,11 +12,11 @@ import classes from './ClaseAbiertaPage.module.css'
 
 /** Landing de la masterclass gratuita: sin menú, con el estilo de la página del taller. */
 export default function ClaseAbiertaPage() {
-  // Opciones de color de la cabecera para elegir: ?tono=1 (blanco) o ?tono=2 (azul). Provisional.
-  const tono =
+  // Dos ejemplos de color para la franja de la fecha: ?horas=1 o ?horas=2. Provisional.
+  const horas =
     (typeof window === 'undefined'
       ? null
-      : new URLSearchParams(window.location.search).get('tono')) ?? '1'
+      : new URLSearchParams(window.location.search).get('horas')) ?? '1'
   const fullTitle = `${c.seo.title} · ${site.name}`
   return (
     <>
@@ -32,7 +32,7 @@ export default function ClaseAbiertaPage() {
           {/* Arriba: título y foto */}
           {/* Cabecera: texto centrado en una franja de color y la foto a lo ancho debajo */}
           <Box component="section" aria-labelledby="clase-title">
-            <div className={classes.stripText} data-tono={tono}>
+            <div className={classes.stripText} data-tono="1">
               <Text size="sm" fw={700} className={`${sections.kind} ${classes.stripKicker}`}>
                 {c.kicker}
               </Text>
@@ -56,8 +56,10 @@ export default function ClaseAbiertaPage() {
               <Title id="fecha-title" order={2}>
                 {c.when}
               </Title>
-              <Text size="lg">{c.details}</Text>
-              <Box>
+              <Text size="lg" className={classes.details} data-horas={horas}>
+                {c.details}
+              </Text>
+              <Box className={classes.times} data-horas={horas}>
                 {c.times.map((line) => (
                   <Text key={line} size="sm">
                     {line}
