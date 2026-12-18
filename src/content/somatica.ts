@@ -24,8 +24,7 @@ const pago = precioEspecial
   : {
       price: '65 € por taller',
       priceNote: 'Pago único por taller, sin suscripción.',
-      // Enlace de 65 €: pendiente. Mientras tanto, el formulario de contacto.
-      href: '/contacto?asunto=taller-mensual',
+      href: 'https://buy.stripe.com/6oUdR8ctTdkd8ktf4M0ZW01?locale=es',
       faq: 'Cada taller cuesta 65 €, en un pago único. Pagas cada taller por separado, sin suscripción.',
       closingTitle: 'Domingo 31 de enero · 17:00 Berlín · 65 €',
       closingText:
