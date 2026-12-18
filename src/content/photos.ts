@@ -54,11 +54,7 @@ export const photos = {
   },
   speaking: img('season-opening-2020.jpg', 'Yaknel presentando un evento'),
   somatica: {
-    hero: img(
-      'taller-sombrero.jpg',
-      'Yaknel con sombrero rosa escribiendo a mano sobre la hierba',
-      '50% 35%',
-    ),
+    hero: img('pitaya_yoga2019_73.jpg', 'Práctica somática entre plantas y piedras'),
     guide: img('img_20210806_102800-centrada.jpg', 'Polaroid de Yaknel en el invernadero'),
   },
   about: img('img_20210806_102800-centrada.jpg', 'Polaroid de Yaknel en el invernadero'),
