@@ -2,6 +2,36 @@
  * Página del taller mensual de escritura somática (/taller).
  * Taller mensual de escritura creativa y somática. Precio especial de la masterclass hasta el 25 ene 2027.
  */
+/**
+ * Precio y enlaces de pago (Stripe, pago único).
+ * Hasta el lunes 25 de enero de 2027 (incluido, hora de Berlín) se muestra el precio especial de 45 €
+ * con su enlace; desde el martes 26 la página cambia sola a 65 € y al otro enlace.
+ * `?locale=es` hace que la página de pago de Stripe salga siempre en español.
+ */
+const finPrecioEspecial = new Date('2027-01-26T00:00:00+01:00')
+export const precioEspecial = Date.now() < finPrecioEspecial.getTime()
+
+const pago = precioEspecial
+  ? {
+      price: '45 € · precio especial hasta el lunes 25 de enero',
+      priceNote: 'Pago único por el taller de enero. A partir de febrero, cada taller cuesta 65 €.',
+      href: 'https://buy.stripe.com/00wdR89hH2Fz6cl1dW0ZW00?locale=es',
+      faq: 'El precio normal es 65 € por taller. Hasta el lunes 25 de enero, el taller de enero cuesta 45 €, en un pago único. A partir de febrero, cada taller cuesta 65 €. Pagas cada taller por separado, sin suscripción.',
+      closingTitle: 'Domingo 31 de enero · 17:00 Berlín · 45 €',
+      closingText:
+        'Precio especial de 45 € hasta el lunes 25 de enero, en un pago único. Unas 12 plazas, dos horas en vivo y la grabación durante un mes.',
+    }
+  : {
+      price: '65 € por taller',
+      priceNote: 'Pago único por taller, sin suscripción.',
+      // Enlace de 65 €: pendiente. Mientras tanto, el formulario de contacto.
+      href: '/contacto?asunto=taller-mensual',
+      faq: 'Cada taller cuesta 65 €, en un pago único. Pagas cada taller por separado, sin suscripción.',
+      closingTitle: 'Domingo 31 de enero · 17:00 Berlín · 65 €',
+      closingText:
+        'Unas 12 plazas, dos horas en vivo y la grabación durante un mes, en un pago único de 65 €.',
+    }
+
 export const somatica = {
   eyebrow: 'Taller mensual de escritura creativa y somática · online',
   title: 'Escribir desde la cuerpa.',
@@ -17,12 +47,10 @@ export const somatica = {
   /** Horas de Latinoamérica, en una línea pequeña bajo los datos. */
   timesLatam:
     'Ciudad de México 10:00 · Bogotá y Lima 11:00 · Caracas, Puerto Rico y Santo Domingo 12:00 · Buenos Aires y Santiago 13:00',
-  price: '45 € · precio especial hasta el lunes 25 de enero',
-  priceNote:
-    'Pago único por el taller de enero. A partir de febrero, cada taller cuesta 65 €.',
+  price: pago.price,
+  priceNote: pago.priceNote,
   cta: 'Quiero reservar mi lugar',
-  // Reserva: de momento lleva al formulario de contacto. Pega aquí tu enlace de pago cuando lo tengas.
-  bookingHref: '/contacto?asunto=taller-mensual',
+  bookingHref: pago.href,
 
   invitation: {
     title: 'La cuerpa guarda lo que la mente todavía no ha nombrado.',
@@ -102,7 +130,7 @@ export const somatica = {
     },
     {
       q: '¿Cuánto cuesta?',
-      a: 'El precio normal es 65 € por taller. Hasta el lunes 25 de enero, el taller de enero cuesta 45 €, en un pago único. A partir de febrero, cada taller cuesta 65 €. Pagas cada taller por separado, sin suscripción.',
+      a: pago.faq,
     },
     {
       q: '¿Qué significa una herramienta distinta cada mes?',
@@ -116,8 +144,8 @@ export const somatica = {
 
   closing: {
     eyebrow: 'Un taller íntimo de escritura somática',
-    title: 'Domingo 31 de enero · 17:00 Berlín · 45 €',
-    text: 'Precio especial de 45 € hasta el lunes 25 de enero, en un pago único. Unas 12 plazas, dos horas en vivo y la grabación durante un mes.',
+    title: pago.closingTitle,
+    text: pago.closingText,
     cta: 'Quiero entrar',
   },
 } as const
