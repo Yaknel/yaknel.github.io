@@ -12,11 +12,11 @@ import classes from './ClaseAbiertaPage.module.css'
 
 /** Landing de la masterclass gratuita: sin menú, con el estilo de la página del taller. */
 export default function ClaseAbiertaPage() {
-  // Vista previa de opciones de cabecera: ?cabecera=a o ?cabecera=b (provisional).
-  const cabecera =
-    typeof window === 'undefined'
+  // Opciones de color de la cabecera para elegir: ?tono=1 (blanco) o ?tono=2 (azul). Provisional.
+  const tono =
+    (typeof window === 'undefined'
       ? null
-      : new URLSearchParams(window.location.search).get('cabecera')
+      : new URLSearchParams(window.location.search).get('tono')) ?? '1'
   const fullTitle = `${c.seo.title} · ${site.name}`
   return (
     <>
@@ -30,52 +30,25 @@ export default function ClaseAbiertaPage() {
       <div className={classes.landing}>
         <main id="contenido">
           {/* Arriba: título y foto */}
-          {cabecera === 'a' ? (
-            /* Opción A, póster: todo centrado sobre ocre, la foto en medio */
-            <Box component="section" aria-labelledby="clase-title" className={classes.poster}>
-              <Text size="sm" fw={700} className={sections.kind} c="white">
+          {/* Cabecera: texto centrado en una franja de color y la foto a lo ancho debajo */}
+          <Box component="section" aria-labelledby="clase-title">
+            <div className={classes.stripText} data-tono={tono}>
+              <Text size="sm" fw={700} className={`${sections.kind} ${classes.stripKicker}`}>
                 {c.kicker}
               </Text>
-              <Title id="clase-title" order={1} c="white" className={classes.posterTitle}>
+              <Title
+                id="clase-title"
+                order={1}
+                className={`${classes.posterTitle} ${classes.stripTitle}`}
+              >
                 {c.title}
               </Title>
-              <div className={classes.posterPhoto}>
-                <img src={c.photos.hero.src} alt={c.photos.hero.alt} loading="eager" />
-              </div>
-              <Text className={classes.posterLead}>{c.lead}</Text>
-            </Box>
-          ) : cabecera === 'b' ? (
-            /* Opción B, franja: texto centrado sobre ocre y la foto a lo ancho debajo */
-            <Box component="section" aria-labelledby="clase-title">
-              <div className={classes.stripText}>
-                <Text size="sm" fw={700} className={sections.kind} c="white">
-                  {c.kicker}
-                </Text>
-                <Title id="clase-title" order={1} c="white" className={classes.posterTitle}>
-                  {c.title}
-                </Title>
-                <Text className={classes.posterLead}>{c.lead}</Text>
-              </div>
-              <div className={classes.stripPhoto}>
-                <img src={c.photos.hero.src} alt={c.photos.hero.alt} loading="eager" />
-              </div>
-            </Box>
-          ) : (
-            <Box component="section" aria-labelledby="clase-title" className={classes.hero}>
-              <div className={classes.heroPhoto}>
-                <img src={c.photos.hero.src} alt={c.photos.hero.alt} loading="eager" />
-              </div>
-              <div className={classes.heroText}>
-                <Title id="clase-title" order={1} c="white" className={classes.title}>
-                  {c.title}
-                </Title>
-                <Text size="sm" fw={700} className={sections.kind} c="white">
-                  {c.kicker}
-                </Text>
-                <Text className={classes.lead}>{c.lead}</Text>
-              </div>
-            </Box>
-          )}
+              <Text className={`${classes.posterLead} ${classes.stripLead}`}>{c.lead}</Text>
+            </div>
+            <div className={classes.stripPhoto}>
+              <img src={c.photos.hero.src} alt={c.photos.hero.alt} loading="eager" />
+            </div>
+          </Box>
 
           {/* Fecha, horas y formulario */}
           <Band tone="verde" labelledBy="fecha-title">

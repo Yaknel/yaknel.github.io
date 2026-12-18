@@ -231,8 +231,37 @@
   align-items: center;
   gap: 1rem;
   padding: 3.5rem 1.25rem;
-  background: #c8b439;
   text-align: center;
+
+  /* Opción 1: fondo blanco, título verde, frase azul, etiqueta rosa */
+  &[data-tono='1'] {
+    background: white;
+    --strip-kicker: #ae787c;
+    --strip-title: #578874;
+    --strip-lead: #59758b;
+  }
+
+  /* Opción 2: fondo azul, título y frase en blanco, etiqueta en ocre */
+  &[data-tono='2'] {
+    background: #59758b;
+    --strip-kicker: #c8b439;
+    --strip-title: white;
+    --strip-lead: white;
+  }
+}
+
+.landing .stripKicker.stripKicker {
+  color: var(--strip-kicker);
+  font-size: 0.95rem;
+}
+
+.landing .stripTitle.stripTitle {
+  color: var(--strip-title);
+}
+
+.landing .stripLead.stripLead {
+  color: var(--strip-lead);
+  font-weight: 400;
 }
 
 .stripPhoto {
