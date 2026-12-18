@@ -26,15 +26,28 @@ const icons: Record<SocialLink['label'], ComponentType<{ size?: number; stroke?:
 /** Colores de los cuadrados de redes, en el orden de la paleta (como en yaknel.com). */
 const tileColors = ['mostaza', 'azul', 'rosa', 'lila', 'verde']
 
-export function Footer() {
+interface FooterProps {
+  /** Versión para landings: sin botón de contacto ni línea de derechos reservados. */
+  minimal?: boolean
+  /** Frase de la izquierda; por defecto, la de la web. */
+  motto?: string
+  /** Color de la frase (de la paleta). Por defecto, verde. */
+  mottoColor?: string
+}
+
+export function Footer({ minimal = false, motto = site.motto, mottoColor }: FooterProps) {
   const socials = site.socials.filter((s) => s.href)
 
   return (
     <footer className={classes.footer}>
       <Container size="lg" py={56}>
         <Group justify="space-between" align="center" gap="xl">
-          <Text className={classes.motto} maw={260}>
-            {site.motto}
+          <Text
+            className={classes.motto}
+            maw={260}
+            style={mottoColor ? { color: mottoColor } : undefined}
+          >
+            {motto}
           </Text>
 
           <Group component="nav" aria-label="Redes sociales" gap="lg">
@@ -59,15 +72,19 @@ export function Footer() {
             })}
           </Group>
 
-          <Button component={Link} to="/contacto" color="lila" w={150}>
-            CONTACTO
-          </Button>
+          {!minimal && (
+            <Button component={Link} to="/contacto" color="lila" w={150}>
+              CONTACTO
+            </Button>
+          )}
         </Group>
 
         <Group justify="space-between" mt={48} gap="md">
-          <Text size="sm" fw={700} c="lila.6">
-            ©{YEAR} {site.fullName}. Todos los derechos reservados
-          </Text>
+          {!minimal && (
+            <Text size="sm" fw={700} c="lila.6">
+              ©{YEAR} {site.fullName}. Todos los derechos reservados
+            </Text>
+          )}
           <Group component="nav" aria-label="Legal" gap="lg">
             {site.legal.map((l) =>
               l.href ? (

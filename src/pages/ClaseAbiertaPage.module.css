@@ -1,0 +1,283 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: #c8b439;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    grid-template-columns: 1fr 1fr;
+    min-height: 520px;
+  }
+}
+
+/* Foto de borde a borde, sin márgenes blancos; a la derecha en pantallas anchas */
+.heroPhoto {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    order: 2;
+  }
+
+  @media (min-width: $mantine-breakpoint-md) {
+    aspect-ratio: auto;
+  }
+
+  & img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 30% 50%;
+  }
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2.5rem 1.75rem;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    padding: 3rem clamp(2rem, 5vw, 5rem);
+  }
+}
+
+.title {
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  line-height: 1.05;
+}
+
+.divider {
+  align-self: center;
+  width: 48px;
+  height: 2px;
+  margin-block: 0.25rem;
+  background: white;
+  opacity: 0.8;
+}
+
+/* Qué vamos a hacer: foto pequeña a la izquierda, bloque de color a la derecha */
+.duo {
+  display: grid;
+  gap: 1.25rem;
+  padding-bottom: 0.75rem;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    grid-template-columns: 4fr 7fr;
+    align-items: stretch;
+  }
+}
+
+.duoPhoto {
+  max-width: 520px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.duoPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2.5rem 1.75rem;
+  background: #ae787c;
+  color: white;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    padding: 2.5rem clamp(2rem, 4vw, 4rem);
+  }
+
+  & h2 {
+    color: white;
+  }
+}
+
+.title {
+  font-size: clamp(2.6rem, 7vw, 4.4rem);
+}
+
+.formWrap {
+  display: flex;
+  justify-content: center;
+}
+
+/* Los bloques de color con foto, con aire arriba y abajo para separarlos del resto */
+.splits {
+  padding-block: 2.5rem;
+  background: white;
+}
+
+.lead {
+  font-family: var(--mantine-font-family-headings);
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  line-height: 1.4;
+  color: #59758b;
+}
+
+/*
+ * Solo la paleta C001 (59758B, 578874, AE787C, C8B439, AC92AC) y blanco.
+ * Sobre blanco el texto va en azul 59758B; sobre los bloques de color, en blanco.
+ * Se anulan aquí la tinta y los tonos claros/oscuros que usa el resto de la web.
+ */
+.landing {
+  --mantine-color-tinta-0: #59758b;
+  --mantine-color-tinta-1: #59758b;
+  --mantine-color-tinta-2: #59758b;
+  --mantine-color-tinta-3: #59758b;
+  --mantine-color-tinta-4: #59758b;
+  --mantine-color-tinta-5: #59758b;
+  --mantine-color-tinta-6: #59758b;
+  --mantine-color-tinta-7: #59758b;
+  --mantine-color-tinta-8: #59758b;
+  --mantine-color-tinta-9: #59758b;
+  --mantine-color-verde-7: #578874;
+  --mantine-color-verde-8: #578874;
+  --mantine-color-verde-9: #578874;
+  --mantine-color-text: #59758b;
+  --mantine-color-black: #59758b;
+  --mantine-color-dimmed: #59758b;
+  --mantine-color-placeholder: #ac92ac;
+  --mantine-color-gray-0: #ffffff;
+  --mantine-color-gray-2: #ac92ac;
+  --mantine-color-gray-3: #ac92ac;
+  --mantine-color-lila-0: #ffffff;
+  --mantine-color-mostaza-0: #ffffff;
+  color: #59758b;
+
+  /* Texto blanco en todos los bloques de color */
+  & :global([data-tone]:not([data-tone='blanco'])),
+  & :global([data-tone]:not([data-tone='blanco'])) :where(h1, h2, h3, p, li) {
+    color: white;
+  }
+
+  /* Texto de los botones siempre en blanco */
+  & :global(.mantine-Button-root) {
+    --button-color: white;
+    color: white;
+  }
+
+  /* Sin raya entre el último bloque y el pie */
+  & footer {
+    border-top: 0;
+    margin-top: 0;
+  }
+
+  & figure {
+    background: transparent;
+  }
+
+  & input {
+    color: #59758b;
+  }
+  & input::placeholder {
+    color: #ac92ac;
+    opacity: 1;
+  }
+
+  & ::selection {
+    background: #c8b439;
+    color: white;
+  }
+}
+
+/* Etiqueta en ocre sobre el bloque azul del final */
+.landing .ocre.ocre {
+  color: #c8b439;
+}
+
+/* ---- Opciones de cabecera (provisional) ---- */
+.poster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 3.5rem 1.25rem 4rem;
+  background: #c8b439;
+  text-align: center;
+}
+
+.posterTitle {
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  line-height: 1.05;
+}
+
+.posterPhoto {
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+
+  & img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 30% 50%;
+  }
+}
+
+.posterLead {
+  max-width: 640px;
+  font-family: var(--mantine-font-family-headings);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  line-height: 1.4;
+  color: #59758b;
+}
+
+.stripText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3.5rem 1.25rem;
+  text-align: center;
+
+  /* Opción 1: fondo blanco, título verde, frase azul, etiqueta rosa */
+  &[data-tono='1'] {
+    background: white;
+    --strip-kicker: #ae787c;
+    --strip-title: #578874;
+    --strip-lead: #59758b;
+  }
+}
+
+.landing .stripKicker.stripKicker {
+  color: var(--strip-kicker);
+  font-size: 0.95rem;
+}
+
+.landing .stripTitle.stripTitle {
+  color: var(--strip-title);
+}
+
+.landing .stripTitle + .stripKicker {
+  margin-top: 0.25rem;
+}
+
+/* Franja de la fecha: detalles en ocre como etiqueta, horas en blanco */
+.landing .details.details {
+  color: #c8b439;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.landing .times.times p {
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.stripPhoto {
+  height: clamp(240px, 36vw, 460px);
+  overflow: hidden;
+
+  & img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 30% 40%;
+  }
+}

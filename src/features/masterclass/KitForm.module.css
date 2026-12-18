@@ -1,0 +1,25 @@
+.form {
+  width: 100%;
+  max-width: 420px;
+
+  &[data-layout='row'] {
+    max-width: 760px;
+  }
+}
+
+.fields {
+  display: grid;
+  gap: var(--mantine-spacing-sm);
+
+  .form[data-layout='row'] & {
+    @media (min-width: $mantine-breakpoint-sm) {
+      grid-template-columns: 1fr 1fr auto;
+      align-items: center;
+    }
+  }
+}
+
+.input {
+  background: white;
+  border: 0;
+}
