@@ -1,20 +1,25 @@
 /**
  * Página del taller mensual de escritura somática (/taller).
- * Textos de tu landing "Escritura Somática · Landing del taller mensual".
+ * Taller mensual de escritura creativa y somática. Precio especial de la masterclass hasta el 25 ene 2027.
  */
 export const somatica = {
-  eyebrow: 'Taller mensual online · desde enero 2027',
+  eyebrow: 'Taller mensual de escritura creativa y somática · online',
   title: 'Escribir desde la cuerpa.',
-  lead: 'Darle voz a las historias que aún no sabemos que llevamos dentro.',
+  lead: 'Cada mes, una herramienta de escritura distinta, explorada a fondo desde la cuerpa.',
   facts: [
-    'Primer taller: domingo 31 de enero',
+    'Primer taller: domingo 31 de enero de 2027',
+    '17:00 hora de Berlín',
     'Último domingo del mes',
-    'Un tema diferente cada mes',
-    '10:00 hora de Berlín',
-    '2 horas en vivo',
+    '2 horas en vivo por Zoom',
     'Grabación disponible un mes',
+    'Unas 12 plazas',
   ],
-  price: '65 € al mes',
+  /** Horas de Latinoamérica, en una línea pequeña bajo los datos. */
+  timesLatam:
+    'Ciudad de México 10:00 · Bogotá y Lima 11:00 · Caracas, Puerto Rico y Santo Domingo 12:00 · Buenos Aires y Santiago 13:00',
+  price: '45 € al mes · precio especial hasta el lunes 25 de enero',
+  priceNote:
+    'Después, 65 € al mes. Si entras ahora como fundadora, mantienes los 45 € al mes mientras sigas en el taller.',
   cta: 'Quiero reservar mi lugar',
   // Reserva: de momento lleva al formulario de contacto. Pega aquí tu enlace de pago cuando lo tengas.
   bookingHref: '/contacto?asunto=taller-mensual',
@@ -23,8 +28,8 @@ export const somatica = {
     title: 'La cuerpa guarda lo que la mente todavía no ha nombrado.',
     paragraphs: [
       'Cada mes nos reunimos para escucharla. Respiramos, nos enraizamos, meditamos y dejamos que la escritura aparezca como su eco. Con herramientas de grounding, meditación y respiración construimos la cuerpa como un lugar seguro, y desde ahí escribimos.',
-      'Es un espacio gentil para explorar. No necesitas experiencia previa ni tener nada claro. Solo llegar.',
-      'Cada mes trabajamos un tema diferente, así que puedes entrar en cualquier momento.',
+      'Cada taller se dedica a una sola herramienta de escritura, distinta cada mes, y la exploramos a fondo: la practicamos, la probamos en la cuerpa y te la llevas para seguir usándola por tu cuenta.',
+      'Es un espacio gentil para explorar. No necesitas experiencia previa ni tener nada claro. Solo llegar. Y como cada mes es una herramienta nueva, puedes entrar en cualquier momento.',
     ],
   },
 
@@ -34,8 +39,8 @@ export const somatica = {
       text: 'Respiración, grounding y meditación para construir la cuerpa como lugar seguro.',
     },
     {
-      title: 'Escribir desde adentro',
-      text: 'Prompts guiados, escritura creativa y automática para dejar salir lo que pide voz.',
+      title: 'La herramienta del mes',
+      text: 'Conocemos la herramienta de escritura del mes y la exploramos a fondo con prompts guiados y escritura creativa.',
     },
     {
       title: 'Reflexionar y cerrar',
@@ -45,7 +50,7 @@ export const somatica = {
 
   includes: [
     'Dos horas en vivo con ejercicios de respiración, meditación y grounding para la cuerpa',
-    'Técnicas de escritura creativa y escritura automática',
+    'Una herramienta de escritura distinta cada mes, explorada a fondo',
     'Un espacio seguro e íntimo para explorar a tu ritmo',
     'La grabación de la sesión, disponible durante un mes',
     'Herramientas para expandir tu práctica de escritura y reflexiones para seguir escribiendo desde la cuerpa durante el mes',
@@ -81,7 +86,7 @@ export const somatica = {
     },
     {
       q: '¿Cuándo es y a qué hora?',
-      a: 'El último domingo de cada mes a las 10:00, hora de Berlín. El primero es el domingo 31 de enero de 2027. En invierno equivale a las 10:00 en Madrid, 9:00 en Canarias, 6:00 en Buenos Aires, 5:00 en Caracas y Santo Domingo, 4:00 en Bogotá y 3:00 en Ciudad de México. Si te queda muy temprano, tienes la grabación.',
+      a: 'El último domingo de cada mes a las 17:00, hora de Berlín. El primero es el domingo 31 de enero de 2027. En enero equivale a las 10:00 en Ciudad de México, 11:00 en Bogotá y Lima, 12:00 en Caracas, Puerto Rico y Santo Domingo, y 13:00 en Buenos Aires y Santiago. Si no puedes en vivo, tienes la grabación.',
     },
     {
       q: '¿Qué pasa si no puedo conectarme en vivo?',
@@ -97,18 +102,22 @@ export const somatica = {
     },
     {
       q: '¿Cuánto cuesta?',
-      a: '65 € por taller. Cada mes hay un tema diferente y pagas solo los meses a los que vienes.',
+      a: 'El precio normal es 65 € al mes. Hasta el lunes 25 de enero hay un precio especial de 45 € al mes, y quienes entran ahora como fundadoras mantienen esos 45 € al mes mientras sigan en el taller. Pagas mes a mes y puedes dejarlo cuando quieras.',
     },
     {
-      q: '¿Puedo venir a un solo taller?',
-      a: 'Sí. Cada mes es independiente y tiene su propio tema. Puedes venir una vez o acompañarnos de forma continua.',
+      q: '¿Qué significa una herramienta distinta cada mes?',
+      a: 'Cada taller se centra en una sola herramienta de escritura, y le dedicamos las dos horas enteras para conocerla bien y practicarla desde la cuerpa. Al mes siguiente llega una herramienta nueva, así que cada taller tiene sentido por sí mismo.',
+    },
+    {
+      q: '¿Cuántas plazas hay?',
+      a: 'Unas 12, para que el grupo sea íntimo y haya espacio para cada voz.',
     },
   ],
 
   closing: {
     eyebrow: 'Un taller íntimo de escritura somática',
-    title: 'Enero · Domingo 31 · 65 €',
-    text: 'Dos horas en vivo, grabación durante un mes y un espacio seguro para escribir desde la cuerpa.',
+    title: 'Domingo 31 de enero · 17:00 Berlín · 45 €',
+    text: 'Precio especial de 45 € al mes hasta el lunes 25 de enero. Unas 12 plazas, dos horas en vivo y la grabación durante un mes.',
     cta: 'Quiero entrar',
   },
 } as const

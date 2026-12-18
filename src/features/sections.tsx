@@ -622,8 +622,14 @@ export function SomaticaSections() {
                 {f}
               </span>
             ))}
-            <span className={classes.price}>{t.price}</span>
+            <span className={`${classes.price} ${classes.priceLight}`}>{t.price}</span>
           </Group>
+          <Text size="xs" mt="sm">
+            {t.timesLatam}
+          </Text>
+          <Text size="sm" mt="xs">
+            {t.priceNote}
+          </Text>
           <Group mt="xl" justify="center" w="100%">
             <SmartButton href={t.bookingHref} color="mostaza" size="md">
               {t.cta}
@@ -706,7 +712,7 @@ export function SomaticaSections() {
             <Text size="sm" fw={700} className={classes.kind}>
               {t.closing.eyebrow}
             </Text>
-            <Title id="closing-title" order={2} c="verde.9">
+            <Title id="closing-title" order={2} c="white">
               {t.closing.title}
             </Title>
             <Text size="lg" maw={560}>
