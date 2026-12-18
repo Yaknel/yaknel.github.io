@@ -19,7 +19,7 @@ const pago = precioEspecial
       faq: 'El precio normal es 65 € por taller. Hasta el lunes 25 de enero, el taller de enero cuesta 45 €, en un pago único. A partir de febrero, cada taller cuesta 65 €. Pagas cada taller por separado, sin suscripción.',
       closingTitle: 'Domingo 31 de enero · 17:00 Berlín · 45 €',
       closingText:
-        'Precio especial de 45 € hasta el lunes 25 de enero, en un pago único. Unas 12 plazas, dos horas en vivo y la grabación durante un mes.',
+        'Precio especial de 45 € hasta el lunes 25 de enero, en un pago único. Dos horas en vivo y la grabación durante un mes.',
     }
   : {
       price: '65 € por taller',
@@ -28,11 +28,11 @@ const pago = precioEspecial
       faq: 'Cada taller cuesta 65 €, en un pago único. Pagas cada taller por separado, sin suscripción.',
       closingTitle: 'Domingo 31 de enero · 17:00 Berlín · 65 €',
       closingText:
-        'Unas 12 plazas, dos horas en vivo y la grabación durante un mes, en un pago único de 65 €.',
+        'Dos horas en vivo y la grabación durante un mes, en un pago único de 65 €.',
     }
 
 export const somatica = {
-  eyebrow: 'Taller mensual de escritura creativa y somática · online',
+  eyebrow: 'Taller de escritura somática · online',
   title: 'Escribir desde la cuerpa.',
   lead: 'Cada mes, una herramienta de escritura distinta, explorada a fondo desde la cuerpa.',
   facts: [
@@ -41,7 +41,6 @@ export const somatica = {
     'Último domingo del mes',
     '2 horas en vivo por Zoom',
     'Grabación disponible un mes',
-    'Unas 12 plazas',
   ],
   /** Horas de Latinoamérica, en una línea pequeña bajo los datos. */
   timesLatam:
@@ -52,7 +51,8 @@ export const somatica = {
   bookingHref: pago.href,
 
   invitation: {
-    title: 'La cuerpa guarda lo que la mente todavía no ha nombrado.',
+    // Pendiente: el eslogan lo escribe Yak.
+    title: 'Aquí va tu eslogan',
     paragraphs: [
       'Cada mes nos reunimos para escucharla. Respiramos, nos enraizamos, meditamos y dejamos que la escritura aparezca como su eco. Con herramientas de grounding, meditación y respiración construimos la cuerpa como un lugar seguro, y desde ahí escribimos.',
       'Cada taller se dedica a una sola herramienta de escritura, distinta cada mes, y la exploramos a fondo: la practicamos, la probamos en la cuerpa y te la llevas para seguir usándola por tu cuenta.',
@@ -134,10 +134,6 @@ export const somatica = {
     {
       q: '¿Qué significa una herramienta distinta cada mes?',
       a: 'Cada taller se centra en una sola herramienta de escritura, y le dedicamos las dos horas enteras para conocerla bien y practicarla desde la cuerpa. Al mes siguiente llega una herramienta nueva, así que cada taller tiene sentido por sí mismo.',
-    },
-    {
-      q: '¿Cuántas plazas hay?',
-      a: 'Unas 12, para que el grupo sea íntimo y haya espacio para cada voz.',
     },
   ],
 

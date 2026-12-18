@@ -28,7 +28,7 @@ import type { Photo } from '@/content/photos'
 import { photos } from '@/content/photos'
 import { products } from '@/content/products'
 import { site } from '@/content/site'
-import { heroVariant, TallerHeroPanel, TallerInfoStrip } from './TallerHero'
+import { TallerHeroPanel, TallerInfoStrip } from './TallerHero'
 import { lecturaEditorial } from '@/content/lecturaEditorial'
 import { somatica } from '@/content/somatica'
 import { offerings } from '@/content/workshops'
@@ -598,46 +598,12 @@ export function ShopSection() {
 
 export function SomaticaSections() {
   const t = somatica
-  const variant = heroVariant()
   return (
     <>
       <Split tone="verde" photo={photos.somatica.hero} labelledBy="somatica-title" priority>
-        {variant ? (
-          <TallerHeroPanel variant={variant} />
-        ) : (
-          <div className="stagger">
-            <Text size="sm" fw={700} className={classes.kind}>
-              {t.eyebrow}
-            </Text>
-            <Title id="somatica-title" order={1} mt="md">
-              {t.title}
-            </Title>
-            <Text size="lg" mt="md">
-              {t.lead}
-            </Text>
-            <Group gap={8} mt="lg">
-              {t.facts.map((f) => (
-                <span key={f} className={classes.role}>
-                  {f}
-                </span>
-              ))}
-              <span className={`${classes.price} ${classes.priceLight}`}>{t.price}</span>
-            </Group>
-            <Text size="xs" mt="sm">
-              {t.timesLatam}
-            </Text>
-            <Text size="sm" mt="xs">
-              {t.priceNote}
-            </Text>
-            <Group mt="xl" justify="center" w="100%">
-              <SmartButton href={t.bookingHref} color="mostaza" size="md">
-                {t.cta}
-              </SmartButton>
-            </Group>
-          </div>
-        )}
+        <TallerHeroPanel />
       </Split>
-      {variant === 4 && <TallerInfoStrip />}
+      <TallerInfoStrip />
 
       <Band tone="blanco" labelledBy="invitation-title" size="sm">
         <Reveal effect="up">
