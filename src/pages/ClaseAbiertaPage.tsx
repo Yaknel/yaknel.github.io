@@ -12,11 +12,6 @@ import classes from './ClaseAbiertaPage.module.css'
 
 /** Landing de la masterclass gratuita: sin menú, con el estilo de la página del taller. */
 export default function ClaseAbiertaPage() {
-  // Dos ejemplos de color para la franja de la fecha: ?horas=1 o ?horas=2. Provisional.
-  const horas =
-    (typeof window === 'undefined'
-      ? null
-      : new URLSearchParams(window.location.search).get('horas')) ?? '1'
   const fullTitle = `${c.seo.title} · ${site.name}`
   return (
     <>
@@ -43,7 +38,9 @@ export default function ClaseAbiertaPage() {
               >
                 {c.title}
               </Title>
-              <Text className={`${classes.posterLead} ${classes.stripLead}`}>{c.lead}</Text>
+              <Text size="sm" fw={700} className={`${sections.kind} ${classes.stripKicker}`}>
+                {c.lead}
+              </Text>
             </div>
             <div className={classes.stripPhoto}>
               <img src={c.photos.hero.src} alt={c.photos.hero.alt} loading="eager" />
@@ -56,10 +53,10 @@ export default function ClaseAbiertaPage() {
               <Title id="fecha-title" order={2}>
                 {c.when}
               </Title>
-              <Text size="lg" className={classes.details} data-horas={horas}>
+              <Text size="lg" className={classes.details}>
                 {c.details}
               </Text>
-              <Box className={classes.times} data-horas={horas}>
+              <Box className={classes.times}>
                 {c.times.map((line) => (
                   <Text key={line} size="sm">
                     {line}

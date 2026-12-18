@@ -240,7 +240,6 @@
     --strip-title: #578874;
     --strip-lead: #59758b;
   }
-
 }
 
 .landing .stripKicker.stripKicker {
@@ -252,31 +251,19 @@
   color: var(--strip-title);
 }
 
-.landing .stripLead.stripLead {
-  color: var(--strip-lead);
-  /* Misma tipografía que la etiqueta "Masterclass gratuita · en vivo" */
-  font-family: var(--mantine-font-family);
-  font-size: clamp(1.15rem, 2vw, 1.4rem);
-  font-weight: 700;
-  letter-spacing: 0.04em;
+.landing .stripTitle + .stripKicker {
+  margin-top: 0.25rem;
 }
 
-/* Franja de la fecha: ejemplo 1, detalles y horas en ocre */
-.landing .details.details[data-horas='1'],
-.landing .times.times[data-horas='1'] p {
-  color: #c8b439;
-  font-weight: 700;
-}
-
-/* Ejemplo 2: detalles en ocre como etiqueta (mayúsculas), horas en lila claro sobre verde */
-.landing .details.details[data-horas='2'] {
+/* Franja de la fecha: detalles en ocre como etiqueta, horas en blanco */
+.landing .details.details {
   color: #c8b439;
   font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.landing .times.times[data-horas='2'] p {
+.landing .times.times p {
   color: white;
   font-weight: 700;
   font-size: 1rem;
