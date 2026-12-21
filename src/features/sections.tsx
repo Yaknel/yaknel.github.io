@@ -826,6 +826,11 @@ export function LecturaEditorialSections() {
                   {p.amount}
                 </Title>
                 <Text>{p.text}</Text>
+                <Group mt="auto" pt="md">
+                  <SmartButton href={p.href} color="mostaza" c="white" size="md">
+                    {t.cta}
+                  </SmartButton>
+                </Group>
               </Stack>
             </Reveal>
           ))}
@@ -835,11 +840,6 @@ export function LecturaEditorialSections() {
             <List.Item key={c}>{c}</List.Item>
           ))}
         </List>
-        <Group mt="xl" justify="center">
-          <SmartButton href={t.bookingHref} color="verde" size="md">
-            {t.cta}
-          </SmartButton>
-        </Group>
       </Band>
 
       <Split tone="verde" photo={photos.aboutMore} labelledBy="lectura-guide-title">
