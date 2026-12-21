@@ -1,8 +1,44 @@
 .footer {
   background-color: white;
-  color: var(--mantine-color-tinta-6);
+  color: var(--mantine-color-azul-6);
   border-top: 1px solid var(--mantine-color-gray-2);
   margin-top: 1.25rem;
+}
+
+/* Mismo ancho y márgenes que la cabecera. En móvil y tablet todo va en columna, pegado
+   al margen izquierdo; en ordenador, izquierda, centro y derecha, igual en las dos filas. */
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: start;
+  align-items: center;
+  gap: 2rem;
+
+  &[data-legal] {
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  @media (min-width: $mantine-breakpoint-md) {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem;
+
+    &[data-minimal] {
+      grid-template-columns: 1fr auto;
+    }
+
+    & > :last-child {
+      justify-self: end;
+    }
+  }
+}
+
+.socials {
+  gap: 0.5rem;
+
+  @media (min-width: 23.4375em) {
+    gap: 1.25rem;
+  }
 }
 
 .motto {

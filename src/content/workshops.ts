@@ -34,7 +34,7 @@ export const offerings: Offering[] = [
     title: 'The Poetry Project Berlin',
     summary: 'Talleres semanales de escritura creativa y somática en español.',
     format: 'Presencial · Berlín',
-    cta: { label: 'Más información', href: '/contacto?asunto=poetry-project' },
+    cta: { label: 'Más información', href: 'https://thepoetryproject.de/workshops/spanisch' },
   },
   {
     id: 'cronica-de-un-si',

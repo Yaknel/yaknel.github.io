@@ -40,8 +40,8 @@ export function Footer({ minimal = false, motto = site.motto, mottoColor }: Foot
 
   return (
     <footer className={classes.footer}>
-      <Container size="lg" py={56}>
-        <Group justify="space-between" align="center" gap="xl">
+      <Container size="xl" py={56}>
+        <div className={classes.row} data-minimal={minimal || undefined}>
           <Text
             className={classes.motto}
             maw={260}
@@ -50,7 +50,7 @@ export function Footer({ minimal = false, motto = site.motto, mottoColor }: Foot
             {motto}
           </Text>
 
-          <Group component="nav" aria-label="Redes sociales" gap="lg">
+          <Group component="nav" aria-label="Redes sociales" className={classes.socials}>
             {socials.map((s, i) => {
               const Icon = icons[s.label]
               return (
@@ -77,9 +77,9 @@ export function Footer({ minimal = false, motto = site.motto, mottoColor }: Foot
               CONTACTO
             </Button>
           )}
-        </Group>
+        </div>
 
-        <Group justify="space-between" mt={48} gap="md">
+        <div className={classes.row} data-legal data-minimal={minimal || undefined}>
           {!minimal && (
             <Text size="sm" fw={700} c="lila.6">
               ©{YEAR} {site.fullName}. Todos los derechos reservados
@@ -101,7 +101,7 @@ export function Footer({ minimal = false, motto = site.motto, mottoColor }: Foot
           <Text size="sm" c="verde.6">
             {site.location}
           </Text>
-        </Group>
+        </div>
       </Container>
     </footer>
   )

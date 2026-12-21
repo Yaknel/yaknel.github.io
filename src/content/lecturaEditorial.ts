@@ -1,3 +1,5 @@
+const PAGO_450 = 'https://buy.stripe.com/4gM28qgK93JD8kt3m40ZW02?locale=es'
+
 /**
  * Página del acompañamiento editorial 1:1 (/trabaja-conmigo/lectura-editorial).
  * Textos de tu página de venta "Del manuscrito al libro".
@@ -9,8 +11,8 @@ export const lecturaEditorial = {
   facts: ['3 h de sesiones 1:1', 'Manuscrito anotado', 'Online por videollamada'],
   price: 'desde 350 €',
   cta: 'Empieza tu lectura editorial',
-  // Reserva: de momento lleva al formulario de contacto. Pega aquí tu enlace de pago cuando lo tengas.
-  bookingHref: '/contacto?asunto=editorial',
+  // Enlace de pago de Stripe de la lectura completa (450 €).
+  bookingHref: PAGO_450,
 
   forYou: {
     title: '¿Es para ti?',
@@ -51,11 +53,13 @@ export const lecturaEditorial = {
       kind: 'Lectura completa',
       amount: '450 €',
       text: 'Manuscritos de hasta 100 páginas. +150 € por cada 50 páginas adicionales.',
+      href: PAGO_450,
     },
     {
       kind: 'Latinoamérica y Caribe',
       amount: '350 €',
       text: 'Tarifa para autoras que viven en Latinoamérica y el Caribe. Mismo servicio, mismas horas.',
+      href: 'https://buy.stripe.com/aFaeVc9hH2FzfMV5uc0ZW03?locale=es',
     },
   ],
   conditions: [
