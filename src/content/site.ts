@@ -214,6 +214,7 @@ export const site = {
   contact: {
     title: 'Contacto',
     lead: 'Para talleres, acompañamiento editorial, colaboraciones, eventos y prensa.',
+    topics: ['Talleres', 'Acompañamiento editorial', 'Colaboraciones', 'Eventos', 'Prensa'],
   },
   shop: {
     title: 'Tienda',

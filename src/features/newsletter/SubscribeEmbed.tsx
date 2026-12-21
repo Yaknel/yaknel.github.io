@@ -29,7 +29,7 @@ export function SubscribeEmbed({ label = 'Suscríbete <3' }: { label?: string })
           classNames={{ input: classes.input }}
           className={classes.field}
         />
-        <Button type="submit" variant="outline" color="white" className={classes.button}>
+        <Button type="submit" color="azul" className={classes.button}>
           {label}
         </Button>
       </Group>

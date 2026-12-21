@@ -1,0 +1,52 @@
+/* Página de contacto: solo colores de la paleta y blanco. */
+.root {
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 3rem 1rem 3.5rem;
+  color: var(--mantine-color-azul-6);
+
+  & label,
+  & form p,
+  & input,
+  & textarea,
+  & [role='option'] {
+    color: var(--mantine-color-azul-6);
+  }
+  & label {
+    font-weight: 700;
+  }
+  & label span {
+    color: inherit;
+  }
+  & :global(.mantine-Popover-dropdown) {
+    border-color: var(--mantine-color-lila-6);
+  }
+  & input,
+  & textarea {
+    border: 2px solid var(--mantine-color-lila-6);
+    background: white;
+    transition: box-shadow 250ms ease;
+  }
+  & input:focus,
+  & textarea:focus {
+    box-shadow: 0 0 0 2px var(--mantine-color-lila-6);
+  }
+  & form button[type='submit'] {
+    color: white;
+  }
+}
+
+.title {
+  color: var(--mantine-color-mostaza-6);
+  font-size: clamp(3.6rem, 12vw, 8rem);
+  line-height: 1;
+  text-align: center;
+}
+
+/* Temas y «Berlín | Mundo»: misma letra y mismo color */
+.line {
+  color: var(--mantine-color-verde-6);
+  font-weight: 700;
+  text-align: center;
+  text-wrap: balance;
+}

@@ -5,20 +5,20 @@
 }
 
 .field {
-  flex: 1 1 240px;
+  flex: 1 1 180px;
 }
 
 .input {
-  height: 48px;
+  height: 42px;
   background: white;
   border: 2px solid white;
   border-radius: 999px;
   padding-inline: 1.2rem;
-  color: var(--mantine-color-tinta-9);
+  color: var(--mantine-color-azul-6);
   font-size: 1rem;
 
   &::placeholder {
-    color: var(--mantine-color-lila-7);
+    color: var(--mantine-color-lila-6);
   }
 
   &:focus {
@@ -27,10 +27,9 @@
 }
 
 .button {
-  height: 48px;
-  border: 2px solid white;
+  height: 42px;
   border-radius: 999px;
-  padding-inline: 1.6rem;
-  font-weight: 400;
+  padding-inline: 1.2rem;
+  font-weight: 700;
   font-size: 1rem;
 }
