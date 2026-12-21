@@ -46,8 +46,8 @@ export const claseAbierta = {
     title: 'Para quién es',
     items: [
       'Escribes, o tienes una pulsión por comenzar a escribir, y te cuesta conectar: sientes que la cabeza ordena demasiado pronto lo que todavía no ha salido, lo que existe dentro de ti.',
-      'Tienes una historia que vive en la cuerpa.',
-      'Tienes curiosidad por probar una práctica de escritura distinta, sin necesidad de experiencia previa.',
+      'Hay una historia que vive en la cuerpa, que todavía no tiene nombre. Buscas darle espacio para que florezca, dentro de la calma, sin tener que contarlo todo.',
+      'Estás buscando probar una práctica de escritura diferente: una herramienta que te permita experimentar y sentirte libre y cómoda.',
     ],
   },
 
