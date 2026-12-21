@@ -51,9 +51,10 @@ export const somatica = {
   bookingHref: pago.href,
 
   invitation: {
-    // Pendiente: el eslogan lo escribe Yak.
-    title: 'Aquí va tu eslogan',
+    // Eslogan de Yak (21 dic).
+    title: 'Tejiendo con hilos invisibles caminos mágicos',
     paragraphs: [
+      'La intuición sabe antes que las palabras. Cuando escribimos desde la cuerpa, le damos espacio para hablar, y la escritura se vuelve una herramienta para contar las historias que viven dentro de nosotras: las que guardamos en silencio, las que aún no tienen nombre y las que esperan ser escuchadas.',
       'Cada mes nos reunimos para escucharla. Respiramos, nos enraizamos, meditamos y dejamos que la escritura aparezca como su eco. Con herramientas de grounding, meditación y respiración construimos la cuerpa como un lugar seguro, y desde ahí escribimos.',
       'Cada taller se dedica a una sola herramienta de escritura, distinta cada mes, y la exploramos a fondo: la practicamos, la probamos en la cuerpa y te la llevas para seguir usándola por tu cuenta.',
       'Es un espacio gentil para explorar. No necesitas experiencia previa ni tener nada claro. Solo llegar. Y como cada mes es una herramienta nueva, puedes entrar en cualquier momento.',
