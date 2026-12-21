@@ -28,6 +28,11 @@ body {
   color: var(--mantine-color-tinta-6);
 }
 
+/* Las animaciones laterales no deben ensanchar la página (se movía de lado en el móvil) */
+#root {
+  overflow-x: clip;
+}
+
 :focus-visible {
   outline: 3px solid var(--mantine-color-mostaza-6);
   outline-offset: 3px;
