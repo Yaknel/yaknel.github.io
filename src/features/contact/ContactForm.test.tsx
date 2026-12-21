@@ -32,4 +32,15 @@ describe('sendContactMessage', () => {
     )
     expect(fetchMock).not.toHaveBeenCalled()
   })
+
+  it('envía el mensaje al formulario de Formspree', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true })
+    await sendContactMessage(
+      { name: 'Ana', email: 'ana@x.x', subject: 'Prensa', message: 'hola hola hola', website: '' },
+      fetchMock,
+    )
+    const [url, init] = fetchMock.mock.calls[0]!
+    expect(url).toBe('https://formspree.io/f/xyejnoqr')
+    expect(JSON.parse(init.body)).toMatchObject({ email: 'ana@x.x', message: 'hola hola hola' })
+  })
 })

@@ -21,9 +21,9 @@ Las fechas de taller pasadas se ocultan solas.
 
 ## Puesta en marcha, paso a paso
 
-1. **Formulario de contacto:** crea una cuenta gratis en [formspree.io](https://formspree.io), haz un formulario nuevo y copia su ID (las letras tras `/f/`).
+1. **Formulario de contacto:** ya está conectado a Formspree (ID en `src/lib/config.ts`). Para usar otro formulario, copia su ID (las letras tras `/f/`).
 2. En GitHub, ve a **Settings → Secrets and variables → Actions → Variables** y añade:
-   - `VITE_FORMSPREE_ID` = tu ID de Formspree
+   - `VITE_FORMSPREE_ID` = el ID del otro formulario (opcional)
    - `VITE_SUBSTACK_URL` = `https://yaknel.substack.com`
 3. **Settings → Pages → Source: GitHub Actions.**
 4. Haz un push a `main`: la web se publica sola (pestaña **Actions** para ver el progreso).
