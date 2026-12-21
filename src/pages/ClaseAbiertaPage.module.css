@@ -287,10 +287,12 @@
   }
 }
 
-/* Letras de la franja en azul; la fecha, separada de los detalles */
+/* La fecha, grande y en azul; el resto de la franja en blanco */
 .landing .fecha.fecha h2 {
-  margin-bottom: 1rem;
+  margin-bottom: 1.75rem;
   color: #59758b;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  line-height: 1.1;
 }
 
 /* Espacio en blanco entre un bloque y el siguiente */
@@ -316,14 +318,20 @@
 
 /* Detalles en mayúsculas como etiqueta */
 .landing .details.details {
-  color: #59758b;
+  margin-bottom: 1.25rem;
+  line-height: 1.9;
+  color: white;
   font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+.landing .times.times p + p {
+  margin-top: 0.75rem;
+}
 .landing .times.times p {
-  color: #59758b;
+  line-height: 1.7;
+  color: white;
   font-weight: 700;
   font-size: 1rem;
 }
