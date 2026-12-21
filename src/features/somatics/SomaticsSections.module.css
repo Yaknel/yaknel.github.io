@@ -1,0 +1,33 @@
+.title {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 1.05;
+}
+
+.year {
+  letter-spacing: 0.12em;
+}
+
+.item {
+  white-space: pre-line;
+}
+
+.wide {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  margin-top: 3rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 90px;
+
+  & img {
+    max-width: min(100%, 190px);
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
