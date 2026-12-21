@@ -51,10 +51,9 @@
 .divider {
   align-self: center;
   width: 48px;
-  height: 2px;
-  margin-block: 0.25rem;
+  height: 1px;
+  margin-block: 1.5rem;
   background: white;
-  opacity: 0.8;
 }
 
 /* Qué vamos a hacer: foto pequeña a la izquierda, bloque de color a la derecha */
@@ -255,9 +254,54 @@
   margin-top: 0.25rem;
 }
 
-/* Franja de la fecha: detalles en ocre como etiqueta, horas en blanco */
+/*
+ * Franja de la fecha: separada de la foto, con sombra suave.
+ * Al pasar el ratón se eleva un poco; en móvil el texto aparece al llegar a ella.
+ */
+.fecha {
+  position: relative;
+  z-index: 1;
+  padding-top: 1.25rem;
+  background: white;
+
+  & > section {
+    box-shadow: 0 18px 32px -14px rgb(172 146 172 / 0.8);
+    transition:
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  & :global(.mantine-Button-root) {
+    transition: transform 250ms ease;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover > section {
+      transform: translateY(-8px);
+      box-shadow: 0 34px 44px -16px rgb(172 146 172 / 1);
+    }
+
+    & :global(.mantine-Button-root):hover {
+      transform: translateY(-3px);
+    }
+  }
+}
+
+/* Más aire entre las líneas del regalo */
+.giftText {
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+/* Más aire entre "Quién te acompaña" y el nombre */
+.bioKicker {
+  margin-bottom: 1.5rem;
+}
+
+/* Detalles en mayúsculas como etiqueta; todo el texto en blanco sobre el lila */
 .landing .details.details {
-  color: #c8b439;
+  color: white;
   font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: 0.14em;
