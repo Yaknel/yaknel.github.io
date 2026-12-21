@@ -7,7 +7,9 @@ import { subjectFromSlug } from './subjects'
 
 describe('subjectFromSlug', () => {
   it('mapea el slug de la URL al asunto', () => {
-    expect(subjectFromSlug('taller-mensual')).toBe('Taller: Taller mensual de escritura creativa y somática')
+    expect(subjectFromSlug('taller-mensual')).toBe(
+      'Taller: Taller mensual de escritura creativa y somática',
+    )
     expect(subjectFromSlug('bruma')).toBe('Tienda: Bruma')
     expect(subjectFromSlug('nada')).toBe('Consulta general')
     expect(subjectFromSlug(null)).toBe('Consulta general')

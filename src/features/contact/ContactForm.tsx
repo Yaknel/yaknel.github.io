@@ -67,8 +67,8 @@ export function ContactForm({ initialSubject = GENERAL_SUBJECT }: ContactFormPro
       noValidate
       p={0}
       radius={0}
-      bg="white"
-      c="var(--mantine-color-black)"
+      bg="transparent"
+      c="inherit"
     >
       <Stack gap="md">
         {!config.formspreeId && (
@@ -101,6 +101,7 @@ export function ContactForm({ initialSubject = GENERAL_SUBJECT }: ContactFormPro
           label="Asunto"
           data={subjectOptions}
           allowDeselect={false}
+          comboboxProps={{ withinPortal: false }}
           key={form.key('subject')}
           {...form.getInputProps('subject')}
         />
@@ -129,7 +130,7 @@ export function ContactForm({ initialSubject = GENERAL_SUBJECT }: ContactFormPro
           <Button fullWidth type="submit" size="md" color="lila" loading={submitting}>
             ENVIAR MENSAJE
           </Button>
-          <Text size="sm" c="dimmed" ta="center">
+          <Text size="sm" ta="center">
             Tu correo solo se usa para responderte.
           </Text>
         </Stack>

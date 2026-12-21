@@ -33,7 +33,6 @@ import { lecturaEditorial } from '@/content/lecturaEditorial'
 import { somatica } from '@/content/somatica'
 import { offerings } from '@/content/workshops'
 import { testimonials, type Testimonial } from '@/content/testimonials'
-import { ContactForm } from '@/features/contact/ContactForm'
 import { SubscribeEmbed } from '@/features/newsletter/SubscribeEmbed'
 import { ProductList } from '@/features/shop/ProductList'
 import { OfferingList } from '@/features/workshops/OfferingList'
@@ -509,10 +508,7 @@ export function AboutSections() {
 
 /* ------------------------- Newsletter & contact ------------------------- */
 
-/**
- * Sigo Aquí: franja lila a todo el ancho, sin foto, con el título en Micky mostaza
- * y la casilla de suscripción (como el bloque de Da Yaknel Podcast en yaknel.com).
- */
+/** Sigo Aquí: franja lila baja, con el texto a la izquierda y la casilla a la derecha. */
 export function NewsletterSection({
   id = 'newsletter',
   kind,
@@ -527,56 +523,34 @@ export function NewsletterSection({
   return (
     <Box component="section" id={id} aria-labelledby={`${id}-title`} className={classes.newsletter}>
       <Container size="xl">
-        <div className={classes.newsletterInner}>
-          <Reveal effect="up">
-            <Stack align="center" gap="md" ta="center">
-              {kind && (
-                <Text size="sm" fw={700} className={classes.kind}>
-                  {kind}
-                </Text>
-              )}
-              <Title id={`${id}-title`} order={2} className={classes.newsletterTitle}>
-                {site.newsletter.title}
-              </Title>
-              <Stack gap="sm" maw={720} my="sm">
-                {text.split(/(?<=[.!?])\s+/).map((line) => (
-                  <Text key={line} size="lg">
-                    {line}
-                  </Text>
-                ))}
-              </Stack>
-              <SubscribeEmbed label={site.newsletter.cta} />
-              {link && (
-                <Anchor
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  c="white"
-                  size="sm"
-                >
-                  {link.label} →
-                </Anchor>
-              )}
-            </Stack>
-          </Reveal>
-        </div>
-      </Container>
-    </Box>
-  )
-}
-
-/** Contacto como en yaknel.com: fondo blanco, título centrado y formulario estrecho. */
-export function ContactSection({ subject }: { subject?: string }) {
-  return (
-    <Box component="section" aria-labelledby="contact-title" pb={{ base: 56, md: 88 }}>
-      <PageHeading id="contact-title" title={site.contact.title} lead={site.contact.lead} />
-      <Container size={560}>
-        <Reveal effect="up">
-          {/* key: si cambia el asunto en la URL, el formulario se reinicia con el nuevo valor */}
-          <ContactForm key={subject} initialSubject={subject} />
-          <Text ta="center" mt="xl" c="verde.6">
-            {site.location}
-          </Text>
+        <Reveal effect="fade" className={classes.newsletterInner}>
+          <div>
+            {kind && (
+              <Text size="sm" fw={700} mb={4} className={classes.kind}>
+                {kind}
+              </Text>
+            )}
+            <Title id={`${id}-title`} order={2} className={classes.newsletterTitle}>
+              {site.newsletter.title}
+            </Title>
+            <Text mt={6} className={classes.newsletterText}>
+              {text}
+            </Text>
+          </div>
+          <Stack gap={6} align="center">
+            <SubscribeEmbed label={site.newsletter.cta} />
+            {link && (
+              <Anchor
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                c="white"
+                size="sm"
+              >
+                {link.label} →
+              </Anchor>
+            )}
+          </Stack>
         </Reveal>
       </Container>
     </Box>

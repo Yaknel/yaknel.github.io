@@ -1,0 +1,213 @@
+/* Página de contacto: solo los cinco colores de la paleta y blanco. */
+.root {
+  --azul: var(--mantine-color-azul-6);
+  --verde: var(--mantine-color-verde-6);
+  --rosa: var(--mantine-color-rosa-6);
+  --ocre: var(--mantine-color-mostaza-6);
+  --lila: var(--mantine-color-lila-6);
+  --texto: var(--azul);
+  padding-block: 1.25rem;
+  color: var(--texto);
+
+  & label,
+  & form p,
+  & input,
+  & textarea,
+  & [role='option'] {
+    color: var(--texto);
+  }
+  & label {
+    font-weight: 700;
+  }
+  & label span {
+    color: inherit;
+  }
+  & :global(.mantine-Popover-dropdown) {
+    border-color: var(--azul);
+  }
+  & input,
+  & textarea {
+    border: 2px solid var(--campo, var(--azul));
+    background: white;
+    transition: box-shadow 250ms ease;
+  }
+  & input:focus,
+  & textarea:focus {
+    box-shadow: 0 0 0 3px var(--foco, var(--ocre));
+  }
+  & form button[type='submit'] {
+    color: white;
+  }
+}
+
+.title {
+  font-size: clamp(3rem, 7.5vw, 5.5rem);
+  line-height: 1;
+}
+
+.lead {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.place {
+  font-weight: 700;
+}
+
+.duo {
+  display: grid;
+  gap: 1.25rem;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+/* ---- Opción 1: bloque azul con los temas en color ---- */
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.75rem;
+  padding: 2.5rem 1.75rem;
+  background: var(--azul);
+  color: white;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    padding: 3rem;
+  }
+}
+
+.formSide {
+  align-self: center;
+  padding-block: 1.5rem;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    padding: 2rem 0 2rem 3rem;
+  }
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li {
+    padding: 0.55rem 0.9rem;
+    background: var(--tono);
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) {
+    & li:hover {
+      transform: translateY(-4px) rotate(-2deg);
+    }
+  }
+}
+
+/* ---- Opción 2: letras y campos de colores sobre blanco ---- */
+.colores {
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 3rem 1rem 3.5rem;
+
+  & .title {
+    text-align: center;
+    font-size: clamp(3.6rem, 12vw, 8rem);
+  }
+  & .title span span {
+    display: inline-block;
+    color: var(--tono);
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) {
+    & .title span span:hover {
+      transform: translateY(-8px) rotate(-6deg);
+    }
+  }
+  & .topics {
+    justify-content: center;
+    margin-block: 1.75rem 2.5rem;
+  }
+
+  & input {
+    --campo: var(--ocre);
+  }
+  & input[type='email'] {
+    --campo: var(--rosa);
+  }
+  & input[readonly],
+  & input[aria-haspopup='listbox'] {
+    --campo: var(--verde);
+  }
+  & textarea {
+    --campo: var(--azul);
+  }
+  & .place {
+    text-align: center;
+    color: var(--verde);
+  }
+}
+
+/* ---- Opción 3: foto y formulario dentro del bloque verde ---- */
+.foto {
+  --foco: var(--ocre);
+
+  & .duo {
+    @media (min-width: $mantine-breakpoint-md) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  & .photo {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+
+    @media (min-width: $mantine-breakpoint-md) {
+      aspect-ratio: auto;
+      position: relative;
+    }
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 30%;
+
+      @media (min-width: $mantine-breakpoint-md) {
+        position: absolute;
+        inset: 0;
+      }
+    }
+  }
+  & .panel {
+    background: var(--verde);
+    gap: 1.25rem;
+  }
+  & .panel :where(label, form p, .mantine-Input-error) {
+    color: white;
+  }
+  & label,
+  & form p {
+    color: white;
+  }
+  & input,
+  & textarea {
+    border-color: white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topics li,
+  .colores .title span span {
+    transition: none;
+  }
+}
