@@ -51,28 +51,26 @@ export default function ClaseAbiertaPage() {
           <div className={classes.fecha}>
             <Band tone="lila" labelledBy="fecha-title">
               <Stack align="center" ta="center" gap="sm">
-                <div className={classes.fechaCartel}>
-                  {' '}
-                  <Reveal effect="up">
-                    <Title id="fecha-title" order={2}>
-                      {c.when}
-                    </Title>
-                  </Reveal>
-                  <Reveal effect="up" delay={120}>
-                    <Text size="lg" className={classes.details}>
-                      {c.details}
-                    </Text>
-                  </Reveal>
-                  <Reveal effect="up" delay={240}>
-                    <Box className={classes.times}>
-                      {c.times.map((line) => (
-                        <Text key={line} size="sm">
-                          {line}
-                        </Text>
-                      ))}
-                    </Box>
-                  </Reveal>
-                </div>
+                {' '}
+                <Reveal effect="up">
+                  <Title id="fecha-title" order={2}>
+                    {c.when}
+                  </Title>
+                </Reveal>
+                <Reveal effect="up" delay={120}>
+                  <Text size="lg" className={classes.details}>
+                    {c.details}
+                  </Text>
+                </Reveal>
+                <Reveal effect="up" delay={240}>
+                  <Box className={classes.times}>
+                    {c.times.map((line) => (
+                      <Text key={line} size="sm">
+                        {line}
+                      </Text>
+                    ))}
+                  </Box>
+                </Reveal>
                 <Box mt="lg" w="100%" className={classes.formWrap}>
                   <KitForm id="form-arriba" buttonColor="mostaza" layout="row" />
                 </Box>

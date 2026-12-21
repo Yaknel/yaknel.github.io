@@ -53,7 +53,7 @@
   width: 24px;
   height: 1px;
   margin-block: 1.5rem;
-  background: #ae787c;
+  background: #59758b;
 }
 
 /* Qué vamos a hacer: foto pequeña a la izquierda, bloque de color a la derecha */
@@ -80,7 +80,7 @@
   gap: 1rem;
   padding: 2.5rem 1.75rem;
   background: white;
-  border: 10px solid #ae787c;
+  border: 10px solid #59758b;
   color: #59758b;
 
   @media (min-width: $mantine-breakpoint-md) {
@@ -88,7 +88,7 @@
   }
 
   & h2 {
-    color: #ae787c;
+    color: #59758b;
   }
 }
 
@@ -287,22 +287,10 @@
   }
 }
 
-/* Cartel blanco con la fecha y las horas: letra en azul para que contraste */
-.fechaCartel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.75rem;
-  width: 100%;
-  max-width: 760px;
-  padding: 2.5rem 1.25rem;
-  background: white;
-}
-
-.landing .fechaCartel.fechaCartel h2 {
+/* Letras de la franja en azul; la fecha, separada de los detalles */
+.landing .fecha.fecha h2 {
+  margin-bottom: 1rem;
   color: #59758b;
-  font-size: clamp(2rem, 4.4vw, 3rem);
-  line-height: 1.1;
 }
 
 /* Espacio en blanco entre un bloque y el siguiente */
