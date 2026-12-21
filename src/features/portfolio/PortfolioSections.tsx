@@ -1,5 +1,6 @@
 import { SimpleGrid, Stack, Text, Title } from '@mantine/core'
 import { Band } from '@/components/ui/Band'
+import { PhotoFrame } from '@/components/ui/PhotoFrame'
 import { Reveal } from '@/components/ui/Reveal'
 import { SmartButton } from '@/components/ui/SmartButton'
 import { portfolio } from '@/content/portfolio'
@@ -18,23 +19,25 @@ export function PortfolioSections() {
         <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing={24}>
           {portfolio.items.map((item, i) => (
             <Reveal key={item.href} effect="up" delay={(i % 3) * 120}>
-              <Stack
-                component="article"
-                gap="xs"
-                p="xl"
-                h="100%"
-                className={classes.card}
-                data-tone={tones[i % tones.length]}
-                align="flex-start"
-              >
-                <Text size="sm" fw={700} className={classes.kind}>
-                  {item.kind}
-                </Text>
-                <Title order={3}>{item.title}</Title>
-                <Text flex={1}>{item.description}</Text>
-                <SmartButton href={item.href} color="white" variant="outline" size="sm" mt="sm">
-                  {item.cta}
-                </SmartButton>
+              <Stack component="article" gap={0} h="100%">
+                <PhotoFrame photo={item.photo} />
+                <Stack
+                  gap="xs"
+                  p="xl"
+                  flex={1}
+                  className={classes.card}
+                  data-tone={tones[i % tones.length]}
+                  align="flex-start"
+                >
+                  <Text size="sm" fw={700} className={classes.kind}>
+                    {item.kind}
+                  </Text>
+                  <Title order={3}>{item.title}</Title>
+                  <Text flex={1}>{item.description}</Text>
+                  <SmartButton href={item.href} color="white" variant="outline" size="sm" mt="sm">
+                    {item.cta}
+                  </SmartButton>
+                </Stack>
               </Stack>
             </Reveal>
           ))}
