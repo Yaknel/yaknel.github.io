@@ -85,7 +85,7 @@
 }
 
 .newsletterTitle {
-  color: var(--mantine-color-azul-6);
+  color: white;
   font-size: clamp(1.7rem, 2.6vw, 2.1rem);
 }
 
