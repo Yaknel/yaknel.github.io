@@ -59,8 +59,7 @@ export const lecturaEditorial = {
       kind: 'Latinoamérica y Caribe',
       amount: '350 €',
       text: 'Tarifa para autoras que viven en Latinoamérica y el Caribe. Mismo servicio, mismas horas.',
-      // Pendiente: enlace de pago de 350 €. Mientras tanto, lleva a contacto.
-      href: '/contacto?asunto=editorial',
+      href: 'https://buy.stripe.com/aFaeVc9hH2FzfMV5uc0ZW03?locale=es',
     },
   ],
   conditions: [
