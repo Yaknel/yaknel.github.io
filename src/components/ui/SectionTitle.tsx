@@ -15,7 +15,7 @@ export function SectionTitle({ id, title, lead, order = 2 }: SectionTitleProps) 
         {title}
       </Title>
       {lead && (
-        <Text mt="sm" maw={620} c="tinta.5" className="subtitle">
+        <Text mt="sm" maw={620} c="azul.6" className="subtitle">
           {lead}
         </Text>
       )}

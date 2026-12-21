@@ -1,13 +1,13 @@
 .header {
   background-color: white;
   border-bottom: 0;
-  color: var(--mantine-color-tinta-6);
+  color: var(--mantine-color-azul-6);
   transition: box-shadow 400ms ease;
 
   &[data-scrolled] {
     background-color: rgb(255 255 255 / 0.94);
     backdrop-filter: blur(10px);
-    box-shadow: 0 10px 24px -18px rgb(45 59 70 / 0.5);
+    box-shadow: 0 10px 24px -18px rgb(89 117 139 / 0.5);
   }
 }
 
@@ -28,7 +28,7 @@
 .link {
   position: relative;
   padding: 0.45rem 0.8rem;
-  color: var(--mantine-color-tinta-6);
+  color: var(--mantine-color-azul-6);
   text-decoration: none;
   font-family: 'Montserrat Variable', sans-serif;
   font-size: 0.95rem;
@@ -50,7 +50,7 @@
   }
 
   @mixin hover {
-    color: var(--mantine-color-verde-7);
+    color: var(--mantine-color-verde-6);
 
     &::after {
       transform: scaleX(1);
@@ -59,7 +59,7 @@
 
   /* Página actual en gris claro, como en yaknel.com */
   &[aria-current='page'] {
-    color: var(--mantine-color-gray-5);
+    color: var(--mantine-color-lila-6);
   }
 }
 

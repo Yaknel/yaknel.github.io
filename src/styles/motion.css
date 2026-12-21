@@ -28,7 +28,7 @@
 @media (hover: hover) {
   .mantine-Button-root:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 24px -10px rgb(20 20 40 / 0.55);
+    box-shadow: 0 10px 24px -10px rgb(89 117 139 / 0.55);
     filter: brightness(1.06);
   }
 

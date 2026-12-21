@@ -28,7 +28,6 @@
   }
   &[data-tone='mostaza'] {
     background: var(--mantine-color-mostaza-6);
-    color: var(--mantine-color-tinta-6);
   }
 
   & h3 {
@@ -92,7 +91,7 @@
 .price {
   padding: 0.2rem 0.8rem;
   background: var(--mantine-color-mostaza-6);
-  color: var(--mantine-color-tinta-6);
+  color: white;
   font-weight: 700;
 }
 
@@ -110,11 +109,11 @@
 /* "Sobre mí" en la portada: misma franja que "Sigo Aquí", en mostaza */
 .aboutInner {
   background: var(--mantine-color-mostaza-6);
-  color: var(--mantine-color-tinta-6);
+  color: white;
   padding: clamp(3rem, 7vw, 5rem) 1.5rem;
 
   & h2 {
-    color: var(--mantine-color-verde-9);
+    color: white;
   }
 }
 
