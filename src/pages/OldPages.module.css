@@ -1,0 +1,99 @@
+/* Páginas traídas de la web antigua: entrevista, enlaces y privacidad. */
+.article {
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 3rem 1rem 4rem;
+  color: var(--mantine-color-azul-6);
+  font-size: 1.15rem;
+  line-height: 1.65;
+
+  & h1 {
+    margin-bottom: 2rem;
+    color: var(--mantine-color-verde-6);
+  }
+  & h2 {
+    margin: 2.25rem 0 0.5rem;
+    color: var(--mantine-color-verde-6);
+    font-size: 1.4rem;
+  }
+  & p,
+  & ul {
+    margin-block: 0 1.1rem;
+  }
+  & a {
+    color: var(--mantine-color-rosa-6);
+  }
+  & img {
+    display: block;
+    width: 100%;
+    margin-block: 2rem;
+  }
+}
+
+.question {
+  color: var(--mantine-color-rosa-6);
+  font-weight: 700;
+}
+
+.quote {
+  margin: 2rem 0;
+  padding: 1.75rem;
+  background: var(--mantine-color-verde-6);
+  color: white;
+  font-family: var(--mantine-font-family-headings);
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+.links {
+  max-width: 520px;
+  margin-inline: auto;
+  padding: 3rem 1rem 4rem;
+  text-align: center;
+
+  & img {
+    display: block;
+    width: 160px;
+    aspect-ratio: 1;
+    margin: 0 auto 1.25rem;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 36% 50%;
+  }
+  & h1 {
+    color: var(--mantine-color-verde-6);
+  }
+  & p {
+    margin: 0.4rem 0;
+    color: var(--mantine-color-azul-6);
+  }
+  & ul {
+    display: grid;
+    gap: 0.75rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  & li a {
+    display: block;
+    padding: 0.9rem 1.25rem;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  & li:nth-child(5n + 1) a {
+    background: var(--mantine-color-verde-6);
+  }
+  & li:nth-child(5n + 2) a {
+    background: var(--mantine-color-lila-6);
+  }
+  & li:nth-child(5n + 3) a {
+    background: var(--mantine-color-azul-6);
+  }
+  & li:nth-child(5n + 4) a {
+    background: var(--mantine-color-rosa-6);
+  }
+  & li:nth-child(5n + 5) a {
+    background: var(--mantine-color-mostaza-6);
+  }
+}

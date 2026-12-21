@@ -20,6 +20,10 @@ const oldPaths: Record<string, string> = {
   about: '/sobre-mi',
   contact: '/contacto',
   shop: '/tienda',
+  cart: '/tienda',
+  checkout: '/tienda',
+  'my-account': '/tienda',
+  inicio: '/',
 }
 
 // Cada página se carga bajo demanda (code splitting por ruta).
@@ -49,6 +53,14 @@ export const routes: RouteObject[] = [
       { path: 'contacto', lazy: page(() => import('@/pages/ContactPage')) },
       { path: 'newsletter', lazy: page(() => import('@/pages/SubscribePage')) },
       { path: 'tienda', lazy: page(() => import('@/pages/ShopPage')) },
+      { path: 'privacy-policy', lazy: page(() => import('@/pages/PrivacyPolicyPage')) },
+      { path: 'cookie-policy', lazy: page(() => import('@/pages/CookiePolicyPage')) },
+      // Mismas direcciones que en la web antigua. /links va sin enlace en el menú.
+      {
+        path: 'michael-stone-meditation-tattoos-and-the-inevitability-of-pain',
+        lazy: page(() => import('@/pages/MichaelStonePage')),
+      },
+      { path: 'links', lazy: page(() => import('@/pages/LinksPage')) },
       ...Object.entries(oldPaths).map(([from, to]) => ({
         path: from,
         element: <RedirectTo to={to} />,

@@ -88,9 +88,9 @@ export function Footer({ minimal = false, motto = site.motto, mottoColor }: Foot
           <Group component="nav" aria-label="Legal" gap="lg">
             {site.legal.map((l) =>
               l.href ? (
-                <a key={l.label} href={l.href} className={classes.legal}>
+                <Link key={l.label} to={l.href} className={classes.legal}>
                   {l.label}
-                </a>
+                </Link>
               ) : (
                 <span key={l.label} className={classes.legal}>
                   {l.label}
