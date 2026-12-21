@@ -38,6 +38,7 @@ export const routes: RouteObject[] = [
       { index: true, lazy: page(() => import('@/pages/HomePage')) },
       { path: 'escritura', lazy: page(() => import('@/pages/WritingPage')) },
       { path: 'taller', lazy: page(() => import('@/pages/SomaticaPage')) },
+      { path: 'somatics', lazy: page(() => import('@/pages/SomaticsPage')) },
       { path: 'trabaja-conmigo', lazy: page(() => import('@/pages/WorkWithMePage')) },
       {
         path: 'trabaja-conmigo/lectura-editorial',
