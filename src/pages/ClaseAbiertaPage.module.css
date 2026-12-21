@@ -50,17 +50,16 @@
 
 .divider {
   align-self: center;
-  width: 48px;
+  width: 24px;
   height: 1px;
   margin-block: 1.5rem;
-  background: white;
+  background: #ae787c;
 }
 
 /* Qué vamos a hacer: foto pequeña a la izquierda, bloque de color a la derecha */
 .duo {
   display: grid;
   gap: 1.25rem;
-  padding-bottom: 0.75rem;
 
   @media (min-width: $mantine-breakpoint-md) {
     grid-template-columns: 4fr 7fr;
@@ -80,15 +79,16 @@
   justify-content: center;
   gap: 1rem;
   padding: 2.5rem 1.75rem;
-  background: #ae787c;
-  color: white;
+  background: white;
+  border: 10px solid #ae787c;
+  color: #59758b;
 
   @media (min-width: $mantine-breakpoint-md) {
     padding: 2.5rem clamp(2rem, 4vw, 4rem);
   }
 
   & h2 {
-    color: white;
+    color: #ae787c;
   }
 }
 
@@ -287,6 +287,33 @@
   }
 }
 
+/* Cartel blanco con la fecha y las horas: letra en azul para que contraste */
+.fechaCartel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  width: 100%;
+  max-width: 760px;
+  padding: 2.5rem 1.25rem;
+  background: white;
+}
+
+.landing .fechaCartel.fechaCartel h2 {
+  color: #59758b;
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  line-height: 1.1;
+}
+
+/* Espacio en blanco entre un bloque y el siguiente */
+.aire {
+  padding-top: 3.5rem;
+
+  @media (min-width: $mantine-breakpoint-md) {
+    padding-top: 5rem;
+  }
+}
+
 /* Más aire entre las líneas del regalo */
 .giftText {
   display: flex;
@@ -299,16 +326,16 @@
   margin-bottom: 1.5rem;
 }
 
-/* Detalles en mayúsculas como etiqueta; todo el texto en blanco sobre el lila */
+/* Detalles en mayúsculas como etiqueta */
 .landing .details.details {
-  color: white;
+  color: #59758b;
   font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 .landing .times.times p {
-  color: white;
+  color: #59758b;
   font-weight: 700;
   font-size: 1rem;
 }
