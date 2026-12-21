@@ -28,6 +28,7 @@ import type { Photo } from '@/content/photos'
 import { photos } from '@/content/photos'
 import { products } from '@/content/products'
 import { site } from '@/content/site'
+import { TallerHeroPanel, TallerInfoStrip } from './TallerHero'
 import { lecturaEditorial } from '@/content/lecturaEditorial'
 import { somatica } from '@/content/somatica'
 import { offerings } from '@/content/workshops'
@@ -168,13 +169,7 @@ export function HeroSection() {
           <Button component={Link} to="/escritura" color="tinta" size="md">
             {site.writing.cta}
           </Button>
-          <Button
-            component={Link}
-            to="/taller"
-            color="white"
-            variant="outline"
-            size="md"
-          >
+          <Button component={Link} to="/taller" color="white" variant="outline" size="md">
             {site.workshop.cta}
           </Button>
         </Group>
@@ -606,31 +601,9 @@ export function SomaticaSections() {
   return (
     <>
       <Split tone="verde" photo={photos.somatica.hero} labelledBy="somatica-title" priority>
-        <div className="stagger">
-          <Text size="sm" fw={700} className={classes.kind}>
-            {t.eyebrow}
-          </Text>
-          <Title id="somatica-title" order={1} mt="md">
-            {t.title}
-          </Title>
-          <Text size="lg" mt="md">
-            {t.lead}
-          </Text>
-          <Group gap={8} mt="lg">
-            {t.facts.map((f) => (
-              <span key={f} className={classes.role}>
-                {f}
-              </span>
-            ))}
-            <span className={classes.price}>{t.price}</span>
-          </Group>
-          <Group mt="xl" justify="center" w="100%">
-            <SmartButton href={t.bookingHref} color="mostaza" size="md">
-              {t.cta}
-            </SmartButton>
-          </Group>
-        </div>
+        <TallerHeroPanel />
       </Split>
+      <TallerInfoStrip />
 
       <Band tone="blanco" labelledBy="invitation-title" size="sm">
         <Reveal effect="up">
@@ -706,7 +679,7 @@ export function SomaticaSections() {
             <Text size="sm" fw={700} className={classes.kind}>
               {t.closing.eyebrow}
             </Text>
-            <Title id="closing-title" order={2} c="verde.9">
+            <Title id="closing-title" order={2} c="white">
               {t.closing.title}
             </Title>
             <Text size="lg" maw={560}>
