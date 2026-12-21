@@ -44,8 +44,8 @@ export const site = {
   ] satisfies SocialLink[],
   // Enlaces legales del pie. Sin href, se muestra solo el texto.
   legal: [
-    { label: 'Privacy Policy', href: 'https://yaknel.com/privacy-policy/' },
-    { label: 'Cookie Policy', href: 'https://yaknel.com/cookie-policy/' },
+    { label: 'Privacy Policy', href: '/privacy-policy' },
+    { label: 'Cookie Policy', href: '/cookie-policy' },
     { label: 'Terms and Conditions', href: '' },
   ],
 
@@ -91,7 +91,7 @@ export const site = {
         kind: 'Entrevista',
         description:
           'Una conversación con Michael Stone —maestro budista, yogui y psicoterapeuta— sobre la meditación y el dolor en relación con los tatuajes.',
-        href: 'https://yaknel.com/michael-stone-meditation-tattoos-and-the-inevitability-of-pain/',
+        href: '/michael-stone-meditation-tattoos-and-the-inevitability-of-pain',
         cta: 'Leer',
       },
       {
