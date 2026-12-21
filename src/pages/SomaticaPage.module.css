@@ -1,0 +1,4 @@
+/* Preguntas frecuentes: títulos en azul de la paleta (Mantine usa otro tono por defecto). */
+.taller {
+  --mantine-color-bright: #59758b;
+}

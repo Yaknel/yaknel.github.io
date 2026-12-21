@@ -44,6 +44,7 @@ export const routes: RouteObject[] = [
         path: 'trabaja-conmigo/lectura-editorial',
         lazy: page(() => import('@/pages/LecturaEditorialPage')),
       },
+      { path: 'portfolio', lazy: page(() => import('@/pages/PortfolioPage')) },
       { path: 'sobre-mi', lazy: page(() => import('@/pages/AboutPage')) },
       { path: 'contacto', lazy: page(() => import('@/pages/ContactPage')) },
       { path: 'newsletter', lazy: page(() => import('@/pages/SubscribePage')) },

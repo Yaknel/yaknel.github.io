@@ -21,12 +21,12 @@ export const offerings: Offering[] = [
   {
     id: 'taller-mensual-online',
     kind: 'taller',
-    title: 'Taller mensual de escritura somática',
+    title: 'Taller mensual de escritura creativa y somática',
     summary:
-      'Un encuentro al mes, cada vez con un tema diferente, para escribir desde la cuerpa: atención, respiración, memoria y palabra. 65 € por taller.',
-    format: 'Online · Zoom · último domingo del mes · 65 €',
+      'Un encuentro al mes, cada vez con una herramienta de escritura distinta, explorada a fondo desde la cuerpa. 45 € hasta el 25 de enero (después, 65 € por taller).',
+    format: 'Online · Zoom · último domingo del mes · 17:00 Berlín',
     dates: ['2027-01-31'],
-    cta: { label: 'Reservar mi lugar', href: '/contacto?asunto=taller-mensual' },
+    cta: { label: 'Reservar mi lugar', href: '/taller' },
   },
   {
     id: 'poetry-project',
