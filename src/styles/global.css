@@ -19,13 +19,13 @@
 
 body {
   background-color: white;
-  color: var(--mantine-color-tinta-6);
+  color: var(--mantine-color-azul-6);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
   background: var(--mantine-color-mostaza-6);
-  color: var(--mantine-color-tinta-6);
+  color: var(--mantine-color-azul-6);
 }
 
 /* Las animaciones laterales no deben ensanchar la página (se movía de lado en el móvil) */
@@ -45,7 +45,7 @@ body {
   z-index: 1000;
   padding: 0.6rem 1rem;
   background: var(--mantine-color-mostaza-6);
-  color: var(--mantine-color-tinta-6);
+  color: var(--mantine-color-azul-6);
   transition: top 150ms ease;
 }
 

@@ -75,7 +75,7 @@ function Panel({ tone, id, kind, title, order = 2, children, ctas = [] }: PanelP
             <SmartButton
               key={cta.href}
               href={cta.href}
-              color={i === 0 ? bandAccent[tone] : dark ? 'white' : 'tinta'}
+              color={i === 0 ? bandAccent[tone] : dark ? 'white' : 'azul'}
               variant={i === 0 ? 'filled' : 'outline'}
             >
               {cta.label}
@@ -140,7 +140,7 @@ export function PageHeading({ title, lead, id }: { title: string; lead?: string;
           {title}
         </Title>
         {lead && (
-          <Text mt="md" size="lg" className="subtitle" c="tinta.5" maw={640} mx="auto">
+          <Text mt="md" size="lg" className="subtitle" c="azul.6" maw={640} mx="auto">
             {lead}
           </Text>
         )}
@@ -165,7 +165,7 @@ export function HeroSection() {
           {site.hero.lead}
         </Text>
         <Group gap="sm" mt="xl" justify="center" w="100%">
-          <Button component={Link} to="/escritura" color="tinta" size="md">
+          <Button component={Link} to="/escritura" color="azul" size="md">
             {site.writing.cta}
           </Button>
           <Button component={Link} to="/taller" color="white" variant="outline" size="md">
@@ -456,7 +456,7 @@ export function SpeakingSections() {
         </div>
       )}
       <Group>
-        <Button component={Link} to="/contacto?asunto=charlas" color="tinta">
+        <Button component={Link} to="/contacto?asunto=charlas" color="azul">
           {cta}
         </Button>
       </Group>
@@ -836,7 +836,7 @@ export function LecturaEditorialSections() {
             <Text size="sm" fw={700} className={classes.kind}>
               {t.eyebrow}
             </Text>
-            <Title id="lectura-closing-title" order={2} c="verde.9">
+            <Title id="lectura-closing-title" order={2} c="white">
               {t.closing.title}
             </Title>
             <Text size="lg" maw={560}>

@@ -121,16 +121,6 @@
  * Se anulan aquí la tinta y los tonos claros/oscuros que usa el resto de la web.
  */
 .landing {
-  --mantine-color-tinta-0: #59758b;
-  --mantine-color-tinta-1: #59758b;
-  --mantine-color-tinta-2: #59758b;
-  --mantine-color-tinta-3: #59758b;
-  --mantine-color-tinta-4: #59758b;
-  --mantine-color-tinta-5: #59758b;
-  --mantine-color-tinta-6: #59758b;
-  --mantine-color-tinta-7: #59758b;
-  --mantine-color-tinta-8: #59758b;
-  --mantine-color-tinta-9: #59758b;
   --mantine-color-verde-7: #578874;
   --mantine-color-verde-8: #578874;
   --mantine-color-verde-9: #578874;

@@ -11,8 +11,6 @@ export const palette = {
   rosa: '#ae787c',
   mostaza: '#c8b439',
   lila: '#ac92ac',
-  // Tinta para textos: azul al -50 % de la misma paleta
-  tinta: '#2d3b46',
 } as const
 
 function hexToRgb(hex: string): [number, number, number] {
@@ -47,17 +45,14 @@ export function shades(base: string): MantineColorsTuple {
 export const theme = createTheme({
   primaryColor: 'verde',
   primaryShade: 6,
-  autoContrast: true,
-  luminanceThreshold: 0.35,
   colors: {
     azul: shades(palette.azul),
     verde: shades(palette.verde),
     rosa: shades(palette.rosa),
     mostaza: shades(palette.mostaza),
     lila: shades(palette.lila),
-    tinta: shades(palette.tinta),
   },
-  black: palette.tinta,
+  black: palette.azul,
   // Textos en Alegreya Sans, como en yaknel.com; títulos en Micky
   fontFamily: '"Alegreya Sans", "Trebuchet MS", Verdana, sans-serif',
   headings: {
