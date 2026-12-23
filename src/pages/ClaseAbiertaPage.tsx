@@ -48,26 +48,35 @@ export default function ClaseAbiertaPage() {
           </Box>
 
           {/* Fecha, horas y formulario */}
-          <Band tone="verde" labelledBy="fecha-title">
-            <Stack align="center" ta="center" gap="sm">
-              <Title id="fecha-title" order={2}>
-                {c.when}
-              </Title>
-              <Text size="lg" className={classes.details}>
-                {c.details}
-              </Text>
-              <Box className={classes.times}>
-                {c.times.map((line) => (
-                  <Text key={line} size="sm">
-                    {line}
+          <div className={classes.fecha}>
+            <Band tone="lila" labelledBy="fecha-title">
+              <Stack align="center" ta="center" gap="sm">
+                {' '}
+                <Reveal effect="up">
+                  <Title id="fecha-title" order={2}>
+                    {c.when}
+                  </Title>
+                </Reveal>
+                <Reveal effect="up" delay={120}>
+                  <Text size="lg" className={classes.details}>
+                    {c.details}
                   </Text>
-                ))}
-              </Box>
-              <Box mt="lg" w="100%" className={classes.formWrap}>
-                <KitForm id="form-arriba" buttonColor="mostaza" layout="row" />
-              </Box>
-            </Stack>
-          </Band>
+                </Reveal>
+                <Reveal effect="up" delay={240}>
+                  <Box className={classes.times}>
+                    {c.times.map((line) => (
+                      <Text key={line} size="sm">
+                        {line}
+                      </Text>
+                    ))}
+                  </Box>
+                </Reveal>
+                <Box mt="lg" w="100%" className={classes.formWrap}>
+                  <KitForm id="form-arriba" buttonColor="mostaza" layout="row" />
+                </Box>
+              </Stack>
+            </Band>
+          </div>
 
           <Band tone="blanco" labelledBy="para-quien-title">
             <Reveal effect="up">
@@ -98,7 +107,7 @@ export default function ClaseAbiertaPage() {
                 <Box className={classes.duoPhoto}>
                   <PhotoFrame photo={c.photos.needs} ratio={1} />
                 </Box>
-                <div className={classes.duoPanel} data-tone="rosa">
+                <div className={classes.duoPanel}>
                   <Title id="haremos-title" order={2}>
                     {c.whatWeDo.title}
                   </Title>
@@ -115,25 +124,33 @@ export default function ClaseAbiertaPage() {
             </Box>
 
             {/* El regalo: texto a la izquierda, imagen a la derecha */}
-            <Split tone="lila" photo={c.photos.gift} photoFit="contain" labelledBy="regalo-title">
-              <Text size="sm" fw={700} className={sections.kind}>
-                {c.gift.kicker}
-              </Text>
-              <Title id="regalo-title" order={2}>
-                {c.gift.title}
-              </Title>
-              <Text size="lg">{c.gift.text}</Text>
-            </Split>
+            <div className={classes.aire}>
+              {' '}
+              <Split tone="lila" photo={c.photos.gift} photoFit="contain" labelledBy="regalo-title">
+                <div className={classes.giftText}>
+                  <Text size="sm" fw={700} className={sections.kind}>
+                    {c.gift.kicker}
+                  </Text>
+                  <Title id="regalo-title" order={2}>
+                    {c.gift.title}
+                  </Title>
+                  <Text size="lg">{c.gift.text}</Text>
+                </div>
+              </Split>
+            </div>
 
-            <Split tone="verde" photo={c.photos.bio} photoFirst labelledBy="quien-title">
-              <Text size="sm" fw={700} className={sections.kind}>
-                {c.bio.title}
-              </Text>
-              <Title id="quien-title" order={2}>
-                {site.name}
-              </Title>
-              <Text>{c.bio.text}</Text>
-            </Split>
+            <div className={classes.aire}>
+              {' '}
+              <Split tone="verde" photo={c.photos.bio} photoFirst labelledBy="quien-title">
+                <Text size="sm" fw={700} className={`${sections.kind} ${classes.bioKicker}`}>
+                  {c.bio.title}
+                </Text>
+                <Title id="quien-title" order={2}>
+                  {site.name}
+                </Title>
+                <Text>{c.bio.text}</Text>
+              </Split>
+            </div>
           </div>
 
           {c.testimonial && (
