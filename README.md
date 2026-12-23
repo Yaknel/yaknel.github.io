@@ -59,6 +59,7 @@ src/
 - SEO: `<title>` y `<meta>` por página (React 19).
 - Formulario de contacto con validación, honeypot anti-spam y sin mostrar tu correo.
 - `404.html` = `index.html`, así las rutas funcionan en GitHub Pages.
+  `masterclass.html` y `clase-abierta.html` son la misma copia, para que esas páginas respondan 200.
 
 ## Otros materiales del repo
 - `content/paginas/` textos de la web antigua (Somatics, Portfolio, Talleres, políticas…)

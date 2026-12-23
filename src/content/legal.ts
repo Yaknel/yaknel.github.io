@@ -6,7 +6,7 @@ export interface LegalPage {
   sections: { heading: string; text?: string; list?: string[] }[]
 }
 
-const updated = 'Última actualización: 21 de diciembre de 2026'
+const updated = 'Última actualización: 23 de diciembre de 2026'
 
 export const privacy: LegalPage = {
   title: 'Política de privacidad',
@@ -16,7 +16,7 @@ export const privacy: LegalPage = {
   sections: [
     {
       heading: 'Responsable',
-      text: 'Yaknel Elorza, Berlín, Alemania. Para cualquier cosa relacionada con tus datos, escríbeme desde la página de contacto.',
+      text: 'Yaknel Elorza, 12359 Berlín, Alemania. Para cualquier cosa relacionada con tus datos, escríbeme desde la página de contacto.',
     },
     {
       heading: 'Qué datos se recogen y para qué',

@@ -29,11 +29,12 @@ const oldPaths: Record<string, string> = {
 // Cada página se carga bajo demanda (code splitting por ruta).
 export const routes: RouteObject[] = [
   // Landing de la masterclass: sin menú arriba, con el pie de la web (versión corta).
-  {
-    path: '/clase-abierta',
+  // /clase-abierta es la dirección anterior: no quitarla, está en emails y promos.
+  ...['/masterclass', '/clase-abierta'].map((path) => ({
+    path,
     ErrorBoundary: RouteError,
     lazy: page(() => import('@/pages/ClaseAbiertaPage')),
-  },
+  })),
   {
     path: '/',
     Component: AppLayout,
