@@ -1,5 +1,5 @@
 /**
- * Textos de la landing de la masterclass gratuita (/clase-abierta).
+ * Textos de la landing de la masterclass gratuita (/masterclass).
  * Edita aquí; la página solo lee estos datos.
  */
 import type { Photo } from './photos'
