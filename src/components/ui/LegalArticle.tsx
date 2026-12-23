@@ -1,4 +1,5 @@
 import { Title } from '@mantine/core'
+import { Link } from 'react-router'
 import type { LegalPage } from '@/content/legal'
 import classes from '@/pages/OldPages.module.css'
 import { Seo } from './Seo'
@@ -13,6 +14,11 @@ export function LegalArticle({ page }: { page: LegalPage }) {
         <section key={s.heading}>
           <Title order={2}>{s.heading}</Title>
           {s.text && <p>{s.text}</p>}
+          {s.link && (
+            <p>
+              <Link to={s.link.to}>{s.link.label}</Link>
+            </p>
+          )}
           {s.list && (
             <ul>
               {s.list.map((item) => (
@@ -22,7 +28,7 @@ export function LegalArticle({ page }: { page: LegalPage }) {
           )}
         </section>
       ))}
-      <p>{page.updated}</p>
+      {page.updated && <p>{page.updated}</p>}
     </article>
   )
 }
