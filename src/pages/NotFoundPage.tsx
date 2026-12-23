@@ -1,9 +1,15 @@
 import { Button, Text, Title } from '@mantine/core'
-import { Link } from 'react-router'
+import { Link, Navigate, useLocation } from 'react-router'
 import { Band } from '@/components/ui/Band'
 import { Seo } from '@/components/ui/Seo'
 
+/** Enlaces a la masterclass mal copiados: con **, punto o paréntesis al final. */
+const masterclassLink = /^\/(masterclass|clase-abierta)(?![a-z0-9-])/i
+
 export default function NotFoundPage() {
+  const { pathname } = useLocation()
+  if (masterclassLink.test(pathname)) return <Navigate to="/masterclass" replace />
+
   return (
     <>
       <Seo title="Página no encontrada" />

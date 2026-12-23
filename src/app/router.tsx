@@ -54,6 +54,7 @@ export const routes: RouteObject[] = [
       { path: 'contacto', lazy: page(() => import('@/pages/ContactPage')) },
       { path: 'newsletter', lazy: page(() => import('@/pages/SubscribePage')) },
       { path: 'tienda', lazy: page(() => import('@/pages/ShopPage')) },
+      { path: 'impressum', lazy: page(() => import('@/pages/ImpressumPage')) },
       { path: 'privacy-policy', lazy: page(() => import('@/pages/PrivacyPolicyPage')) },
       { path: 'cookie-policy', lazy: page(() => import('@/pages/CookiePolicyPage')) },
       // Mismas direcciones que en la web antigua. /links va sin enlace en el menú.

@@ -1,12 +1,28 @@
-/** Páginas /privacy-policy y /cookie-policy. Si cambias de herramientas, actualiza estos textos. */
+/** Páginas /impressum, /privacy-policy y /cookie-policy. Si cambias de herramientas, actualiza estos textos. */
 export interface LegalPage {
   title: string
-  updated: string
+  updated?: string
   intro: string
-  sections: { heading: string; text?: string; list?: string[] }[]
+  sections: {
+    heading: string
+    text?: string
+    list?: string[]
+    link?: { label: string; to: string }
+  }[]
 }
 
 const updated = 'Última actualización: 23 de diciembre de 2026'
+
+const address = '12359 Berlín, Alemania'
+
+export const impressum: LegalPage = {
+  title: 'Impressum',
+  intro: 'Información según el § 5 DDG (Alemania).',
+  sections: [
+    { heading: 'Responsable de esta web', text: `Yaknel Elorza\n${address}` },
+    { heading: 'Contacto', link: { label: 'Escríbeme desde el formulario', to: '/contacto' } },
+  ],
+}
 
 export const privacy: LegalPage = {
   title: 'Política de privacidad',
@@ -16,7 +32,7 @@ export const privacy: LegalPage = {
   sections: [
     {
       heading: 'Responsable',
-      text: 'Yaknel Elorza, 12359 Berlín, Alemania. Para cualquier cosa relacionada con tus datos, escríbeme desde la página de contacto.',
+      text: `Yaknel Elorza, ${address}. Para cualquier cosa relacionada con tus datos, escríbeme desde la página de contacto.`,
     },
     {
       heading: 'Qué datos se recogen y para qué',

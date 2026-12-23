@@ -62,7 +62,7 @@ export const claseAbierta = {
   gift: {
     kicker: 'Descarga gratuita',
     title: 'Tu regalo',
-    text: 'Al final de la clase podrás llevarte la guía "Escribir desde la cuerpa".',
+    text: 'Al final de la clase podrás llevarte la guía "Cartografía de una cuerpa: mapa para escribir desde la intuición".',
   },
 
   needs: {
@@ -96,10 +96,14 @@ export const claseAbierta = {
   },
 
   photos: {
-    hero: img('masterclass-hero.jpg', 'Yaknel con la cabeza hacia atrás sobre un fondo pintado de morado', '30% 50%'),
+    hero: img(
+      'masterclass-hero.jpg',
+      'Yaknel con la cabeza hacia atrás sobre un fondo pintado de morado',
+      '30% 50%',
+    ),
     gift: img(
-      'regalo-escribir-desde-la-cuerpa.jpg',
-      'Portada de la guía gratuita Escribir desde la cuerpa: un escaneo y cuatro movimientos para empezar a escribir',
+      'regalo-cartografia-de-una-cuerpa.jpg',
+      'Portada de la guía gratuita Cartografía de una cuerpa: un escaneo y cuatro movimientos para empezar a escribir',
     ),
     needs: img('escritura.jpg', 'Una mano escribiendo en un cuaderno sobre una mesa de madera'),
     bio: img('img_20210616_182151.jpg', 'Retrato de Yaknel Elorza'),

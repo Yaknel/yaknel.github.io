@@ -44,6 +44,7 @@ export const site = {
   ] satisfies SocialLink[],
   // Enlaces legales del pie. Sin href, se muestra solo el texto.
   legal: [
+    { label: 'Impressum', href: '/impressum' },
     { label: 'Privacy Policy', href: '/privacy-policy' },
     { label: 'Cookie Policy', href: '/cookie-policy' },
     { label: 'Terms and Conditions', href: '' },
