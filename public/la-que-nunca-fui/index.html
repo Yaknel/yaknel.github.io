@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>La que nunca fui</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{height:100%;margin:0;background:#fff;color:#3e2b22}body{display:grid;place-items:center;font:italic 20px/1.5 Georgia,serif}p{max-width:26em;padding:24px;text-align:center}</style></head>
+<body><p id="m">Abriendo…</p><script>(async()=>{
+const m=document.getElementById('m');addEventListener('hashchange',()=>location.reload());
+try{const k=Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));if(k.length!=32)throw 0;
+const llave=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']),d=await(await fetch('pagina.bin')).arrayBuffer();
+const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},llave,d.slice(12)));
+document.open();document.write(h);document.close()}
+catch(e){m.textContent='El enlace está incompleto. Ábrelo entero, tal como te llegó.'}
+})()</script></body></html>
