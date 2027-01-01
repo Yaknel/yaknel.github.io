@@ -2,6 +2,12 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <!-- La web vive en www.yaknel.com. La copia de GitHub Pages lleva allí, a la misma página. En Vercel no hace nada. -->
+    <script>
+      if (location.hostname === 'yaknel.github.io') {
+        location.replace('https://www.yaknel.com' + location.pathname + location.search + location.hash)
+      }
+    </script>
     <link rel="preload" href="/fonts/Micky-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Square-Sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="any" />
