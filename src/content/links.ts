@@ -2,6 +2,11 @@
 export const links = {
   roles: 'Escritora · Poeta',
   phrase: 'Donde se vive para dejar de existir',
+  /** Páginas de esta web: van primero y se abren en la misma pestaña. */
+  own: [
+    { label: 'Masterclass gratuita · 15 de enero', to: '/masterclass' },
+    { label: 'Taller mensual · Escribir desde la cuerpa', to: '/taller' },
+  ],
   items: [
     { label: 'Bruma · La novela', href: 'https://laninaazul.es/tienda/bruma/' },
     { label: 'Sigo Aquí • Substack', href: 'https://yaknel.substack.com' },
