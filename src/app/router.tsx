@@ -13,6 +13,7 @@ const oldPaths: Record<string, string> = {
   suscribete: '/newsletter',
   writing: '/escritura',
   workshop: '/taller',
+  link: '/links',
   'taller/escritura-somatica': '/taller',
   'work-with-me': '/trabaja-conmigo',
   speaking: '/',
